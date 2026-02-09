@@ -1,0 +1,2 @@
+-- CREATE AN APP APK --
+flutter build apk --release
