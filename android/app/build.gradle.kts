@@ -9,7 +9,7 @@ plugins {
 }
 
 android {
-    namespace = "com.jrcoocl.dev.asl_app"
+    namespace = "com.jrcoocl.dev.ripeness_detection_app"
     compileSdk = 36
     ndkVersion = "28.0.13004108"
 
@@ -27,7 +27,7 @@ android {
         //   abiFilters 'arm64-v8a', 'armeabi-v7a'
         //}
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.jrcoocl.dev.asl_app"
+        applicationId = "com.jrcoocl.dev.ripeness_detection_app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = 24

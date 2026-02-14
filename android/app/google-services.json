@@ -14,11 +14,11 @@
       },
       "oauth_client": [
         {
-          "client_id": "6227890922-tm1hlvtp1vq2ja7nq8tdco1f18mutnb0.apps.googleusercontent.com",
+          "client_id": "6227890922-kc4dl0jlt0n80dmhn5c3223nm87mtgth.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "app.jrco13.dev.com",
-            "certificate_hash": "6be5bb4905038ea9281fa4f67905970a30f26b27"
+            "certificate_hash": "eb2892ca63c6d7a74d45bff6f6eff949a91a60f6"
           }
         },
         {
@@ -51,53 +51,9 @@
     },
     {
       "client_info": {
-        "mobilesdk_app_id": "1:6227890922:android:7544cc5fba39315ec5fd93",
+        "mobilesdk_app_id": "1:6227890922:android:6df8f5cb11788988c5fd93",
         "android_client_info": {
-          "package_name": "com.jrco.dev.ripeness_detection_app"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "6227890922-m22cmb9d8r9b0mk6gofagrdmtlaefun6.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.jrco.dev.ripeness_detection_app",
-            "certificate_hash": "6be5bb4905038ea9281fa4f67905970a30f26b27"
-          }
-        },
-        {
-          "client_id": "6227890922-svqi6g6svvamd6f5mdnssevsv2upsnl5.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyCmx6tEUDgai-ghKiNaEOoRV1NE3QDuXa4"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "6227890922-svqi6g6svvamd6f5mdnssevsv2upsnl5.apps.googleusercontent.com",
-              "client_type": 3
-            },
-            {
-              "client_id": "6227890922-i33m4a2b3rs45q90im131bfeb9ik9phs.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.jrco.dev.culturalDanceApp"
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:6227890922:android:9cabe60dcc702e5ec5fd93",
-        "android_client_info": {
-          "package_name": "com.jrcoocl.dev.asl_app"
+          "package_name": "com.jrcoocl.dev.ripeness_detection_app"
         }
       },
       "oauth_client": [

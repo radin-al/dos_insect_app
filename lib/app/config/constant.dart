@@ -33,6 +33,7 @@ class AppConstant {
   static const double ICON_SIZE = 24.0;
   static const double ICON_SIZE_SMALL = 20.0;
   static const double ICON_LARGE = 30.0;
+  static const double ICON_EXTRA_LARGE = 60.0;
 
   // AVATAR SIZE
   static const double AVATAR_SIZE_SMALL = 60.0;

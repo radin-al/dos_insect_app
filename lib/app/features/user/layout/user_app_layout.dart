@@ -7,6 +7,7 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:ripeness_detection_app/app/components/loading/loading_indicator.dart';
 import 'package:ripeness_detection_app/app/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:ripeness_detection_app/app/features/auth/presentation/ui/login_page.dart';
+import 'package:ripeness_detection_app/app/features/user/camera/presentation/ui/presentation/ui/single_image_screen.dart';
 import 'package:ripeness_detection_app/app/features/user/dashboard/presentation/ui/user_dashboard_page.dart';
 import 'package:ripeness_detection_app/app/features/user/detectable/presentation/ui/detectable_page.dart';
 import 'package:ripeness_detection_app/app/features/user/setting/presentation/ui/user_account_page.dart';
@@ -21,6 +22,7 @@ class UserAppLayout extends StatefulWidget {
 class _UserAppLayoutState extends State<UserAppLayout> {
   final List<Widget> pages = [
     const UserDashboardPage(),
+    const SingleImageScreen(),
     const UserDetectablePage(),
     const UserAccountPage(),
   ];
@@ -50,6 +52,11 @@ class _UserAppLayoutState extends State<UserAppLayout> {
           icon: Icon(FluentSystemIcons.ic_fluent_home_regular),
           activeIcon: Icon(FluentSystemIcons.ic_fluent_home_filled),
           label: 'Dashboard',
+        ),
+        BottomNavigationBarItem(
+          icon: Icon(LucideIcons.camera),
+          activeIcon: Icon(LucideIcons.camera),
+          label: 'Camera',
         ),
         BottomNavigationBarItem(
           icon: Icon(LucideIcons.scan),

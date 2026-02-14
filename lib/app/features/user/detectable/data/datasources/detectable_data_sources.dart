@@ -21,7 +21,7 @@ class UserDetectableRemoteDataSourceImpl implements UserDetectableRemoteDataSour
   Stream<List<UserDetectableModel>> getDetectablesData() {
     return firestore
         .collection('detectables')
-        // .where('categoryName', isEqualTo: categoryName)
+        // .where('isActive', isEqualTo: true)
         .orderBy('createdAt', descending: true)
         .snapshots()
         .map(
