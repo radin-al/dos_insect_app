@@ -1,4 +1,4 @@
-import 'package:ripeness_detection_app/app/features/auth/domain/entities/app_user.dart';
+import 'package:dos_insect_app/app/features/auth/domain/entities/app_user.dart';
 import 'package:image_picker/image_picker.dart';
 
 abstract class AccountRepository {

@@ -1,21 +1,21 @@
 // ignore_for_file: use_build_context_synchronously
-
 import 'dart:io';
-import 'package:dotted_border/dotted_border.dart'; // Add this package if not already present
+import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:ripeness_detection_app/app/components/button/back_button_widget.dart';
-import 'package:ripeness_detection_app/app/components/button/primary_button_widget.dart';
-import 'package:ripeness_detection_app/app/components/gap/custom_gap_widget.dart';
-import 'package:ripeness_detection_app/app/components/textfield/custom_textfield_widget.dart';
-import 'package:ripeness_detection_app/app/components/textfield/expandable_textfield_widget.dart';
-import 'package:ripeness_detection_app/app/components/toast/toast_widget.dart';
-import 'package:ripeness_detection_app/app/config/constant.dart';
-import 'package:ripeness_detection_app/app/features/admin/detectable/domain/entities/detectable.dart';
-import 'package:ripeness_detection_app/app/features/admin/detectable/presentation/bloc/detectable_bloc.dart';
+import 'package:dos_insect_app/app/components/button/back_button_widget.dart';
+import 'package:dos_insect_app/app/components/button/primary_button_widget.dart';
+import 'package:dos_insect_app/app/components/dropdown/custom_dropdown_widget.dart';
+import 'package:dos_insect_app/app/components/gap/custom_gap_widget.dart';
+import 'package:dos_insect_app/app/components/textfield/custom_textfield_widget.dart';
+import 'package:dos_insect_app/app/components/textfield/expandable_textfield_widget.dart';
+import 'package:dos_insect_app/app/components/toast/toast_widget.dart';
+import 'package:dos_insect_app/app/config/constant.dart';
+import 'package:dos_insect_app/app/features/admin/detectable/domain/entities/detectable.dart';
+import 'package:dos_insect_app/app/features/admin/detectable/presentation/bloc/detectable_bloc.dart';
 import 'package:toastification/toastification.dart';
 
 class AdminCreateDetectablePage extends StatefulWidget {
@@ -29,26 +29,37 @@ class AdminCreateDetectablePage extends StatefulWidget {
 class _AdminCreateDetectablePageState extends State<AdminCreateDetectablePage> {
   final _formKey = GlobalKey<FormState>();
   final nameController = TextEditingController();
+  final specificLocationController = TextEditingController();
+  final habitatController = TextEditingController();
+  final localNameController = TextEditingController();
+  final behaviorController = TextEditingController();
+  final slugController = TextEditingController();
   final appearanceController = TextEditingController();
   final scientificNameController = TextEditingController();
-  final dayFromController = TextEditingController();
-  final dayToController = TextEditingController();
-  final daysToRotController = TextEditingController();
   final descriptionController = TextEditingController();
+  late bool _isActiveForDetection;
 
   final List<XFile> _images = [];
   int? _selectedThumbnailIndex;
   final _picker = ImagePicker();
 
   @override
+  void initState() {
+    super.initState();
+    _isActiveForDetection = true;
+  }
+
+  @override
   void dispose() {
     nameController.dispose();
+    slugController.dispose();
     appearanceController.dispose();
     scientificNameController.dispose();
-    dayFromController.dispose();
-    dayToController.dispose();
-    daysToRotController.dispose();
     descriptionController.dispose();
+    specificLocationController.dispose();
+    habitatController.dispose();
+    localNameController.dispose();
+    behaviorController.dispose();
     super.dispose();
   }
 
@@ -130,15 +141,16 @@ class _AdminCreateDetectablePageState extends State<AdminCreateDetectablePage> {
     final detectable = Detectable(
       userId: user.uid,
       name: nameController.text.trim(),
+      habitat: habitatController.text.trim(),
+      behavior: behaviorController.text.trim(),
+      localName: localNameController.text.trim(),
+      specificLocation: specificLocationController.text.trim(),
+      slug: slugController.text.trim(),
       appearance: appearanceController.text.trim(),
-      dayFrom: int.parse(dayFromController.text.toString()),
-      dayTo: int.parse(dayToController.text.toString()),
-      daysToRot: daysToRotController.text.isEmpty
-          ? null
-          : int.parse(daysToRotController.text.toString()),
       scientificName: scientificNameController.text.trim(),
       description: descriptionController.text.trim(),
       createdAt: DateTime.now(),
+      isActiveForDetection: _isActiveForDetection,
     );
 
     context.read<AdminDetectableBloc>().add(
@@ -354,49 +366,50 @@ class _AdminCreateDetectablePageState extends State<AdminCreateDetectablePage> {
               ),
 
               buildTextField(
-                controller: appearanceController,
-                textFieldLabel: 'Appearance',
+                controller: localNameController,
+                textFieldLabel: 'Local name',
                 hintText: '',
                 validator: (v) => v?.trim().isEmpty ?? true ? 'Required' : null,
                 textType: TextInputType.text,
                 textFormat: [FilteringTextInputFormatter.singleLineFormatter],
               ),
 
-              Row(
-                children: [
-                  Expanded(
-                    child: buildTextField(
-                      controller: dayFromController,
-                      textFieldLabel: 'Day from',
-                      hintText: '',
-                      validator: (v) =>
-                          v?.trim().isEmpty ?? true ? 'Required' : null,
-                      textType: TextInputType.number,
-                      textFormat: [FilteringTextInputFormatter.digitsOnly],
-                    ),
-                  ),
-                  const XGap(gap: AppConstant.EDGE_GAP),
-                  Expanded(
-                    child: buildTextField(
-                      controller: dayToController,
-                      textFieldLabel: 'Day to',
-                      hintText: '',
-                      validator: (v) =>
-                          v?.trim().isEmpty ?? true ? 'Required' : null,
-                      textType: TextInputType.number,
-                      textFormat: [FilteringTextInputFormatter.digitsOnly],
-                    ),
-                  ),
-                ],
+              buildTextField(
+                controller: habitatController,
+                textFieldLabel: 'Habitat',
+                hintText: '',
+                validator: (v) => v?.trim().isEmpty ?? true ? 'Required' : null,
+                textType: TextInputType.text,
+                textFormat: [FilteringTextInputFormatter.singleLineFormatter],
               ),
 
               buildTextField(
-                controller: daysToRotController,
-                textFieldLabel: 'Days to rot (Optional)',
+                controller: behaviorController,
+                textFieldLabel: 'Behavior',
                 hintText: '',
-                validator: null,
-                textType: TextInputType.number,
-                textFormat: [FilteringTextInputFormatter.digitsOnly],
+                validator: (v) => v?.trim().isEmpty ?? true ? 'Required' : null,
+                textType: TextInputType.text,
+                textFormat: [FilteringTextInputFormatter.singleLineFormatter],
+              ),
+
+
+              buildTextField(
+                controller: specificLocationController,
+                textFieldLabel: 'Specific Location',
+                hintText: '',
+                validator: (v) => v?.trim().isEmpty ?? true ? 'Required' : null,
+                textType: TextInputType.text,
+                textFormat: [FilteringTextInputFormatter.singleLineFormatter],
+              ),
+
+
+              buildTextField(
+                controller: appearanceController,
+                textFieldLabel: 'Appearance',
+                hintText: '',
+                validator: (v) => v?.trim().isEmpty ?? true ? 'Required' : null,
+                textType: TextInputType.text,
+                textFormat: [FilteringTextInputFormatter.singleLineFormatter],
               ),
 
               Text(
@@ -411,6 +424,30 @@ class _AdminCreateDetectablePageState extends State<AdminCreateDetectablePage> {
               XAutoSizeTextField(
                 controller: descriptionController,
                 hintText: '',
+              ),
+
+              XGap(gap: AppConstant.EDGE_GAP),
+
+              buildTextField(
+                controller: slugController,
+                textFieldLabel: 'Slug Name',
+                hintText: 'Required for image classification',
+                validator: (v) => v?.trim().isEmpty ?? true ? 'Required' : null,
+                textType: TextInputType.text,
+                textFormat: [FilteringTextInputFormatter.singleLineFormatter],
+              ),
+
+              const XGap(gap: AppConstant.EDGE_GAP),
+
+              XDropdownField<bool>(
+                hintText: 'Active for Detection',
+                initialItem: _isActiveForDetection,
+                items: const [true, false],
+                excludeSelected: true,
+                itemToString: (v) => v == true ? 'Yes' : 'No',
+                onChanged: (v) {
+                  if (v != null) setState(() => _isActiveForDetection = v);
+                },
               ),
 
               const XGap(gap: AppConstant.GAP_LARGE),

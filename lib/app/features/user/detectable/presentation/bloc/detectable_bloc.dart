@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
-import 'package:ripeness_detection_app/app/features/user/detectable/domain/entities/detectable.dart';
-import 'package:ripeness_detection_app/app/features/user/detectable/domain/repositories/detectable_repository.dart';
+import 'package:dos_insect_app/app/features/admin/detectable/domain/entities/detectable.dart';
+import 'package:dos_insect_app/app/features/user/detectable/domain/repositories/detectable_repository.dart';
 part 'detectable_event.dart';
 part 'detectable_state.dart';
 
@@ -9,7 +9,7 @@ class UserDetectableBloc extends Bloc<UserDetectableEvent, UserDetectableState> 
   UserDetectableBloc(this.repository) : super(UserDetectableInitialState()) {
     on<UserLoadDetectableEvent>((event, emit) async {
       emit(UserDetectableLoadingState());
-      await emit.forEach<List<UserDetectable>>(
+      await emit.forEach<List<Detectable>>(
         repository.getDetectablesData(),
         onData: (detectables) => UserDetectableLoadedState(detectables: detectables),
         onError: (e, _) => UserDetectableErrorState("Failed to load detectables"),

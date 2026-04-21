@@ -1,9 +1,9 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:ripeness_detection_app/app/features/user/detectable/data/models/user_detectable_model.dart';
+import 'package:dos_insect_app/app/features/admin/detectable/data/models/admin_detectable_model.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 abstract class UserDetectableRemoteDataSource {
-  Stream<List<UserDetectableModel>> getDetectablesData();
+  Stream<List<DetectableModel>> getDetectablesData();
 }
 
 class UserDetectableRemoteDataSourceImpl implements UserDetectableRemoteDataSource {
@@ -18,15 +18,15 @@ class UserDetectableRemoteDataSourceImpl implements UserDetectableRemoteDataSour
        supabase = supabase ?? Supabase.instance.client;
 
   @override
-  Stream<List<UserDetectableModel>> getDetectablesData() {
+  Stream<List<DetectableModel>> getDetectablesData() {
     return firestore
         .collection('detectables')
-        // .where('isActive', isEqualTo: true)
+        .where('isActiveForDetection', isEqualTo: true)
         .orderBy('createdAt', descending: true)
         .snapshots()
         .map(
           (snapshot) => snapshot.docs
-              .map((doc) => UserDetectableModel.fromJson(doc.data()))
+              .map((doc) => DetectableModel.fromJson(doc.data()))
               .toList(),
         );
   }

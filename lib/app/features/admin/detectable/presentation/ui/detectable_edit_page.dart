@@ -6,16 +6,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:ripeness_detection_app/app/components/button/back_button_widget.dart';
-import 'package:ripeness_detection_app/app/components/button/icon_button.dart';
-import 'package:ripeness_detection_app/app/components/button/primary_button_widget.dart';
-import 'package:ripeness_detection_app/app/components/gap/custom_gap_widget.dart';
-import 'package:ripeness_detection_app/app/components/textfield/custom_textfield_widget.dart';
-import 'package:ripeness_detection_app/app/components/textfield/expandable_textfield_widget.dart';
-import 'package:ripeness_detection_app/app/components/toast/toast_widget.dart';
-import 'package:ripeness_detection_app/app/config/constant.dart';
-import 'package:ripeness_detection_app/app/features/admin/detectable/domain/entities/detectable.dart';
-import 'package:ripeness_detection_app/app/features/admin/detectable/presentation/bloc/detectable_bloc.dart';
+import 'package:dos_insect_app/app/components/button/back_button_widget.dart';
+import 'package:dos_insect_app/app/components/button/icon_button.dart';
+import 'package:dos_insect_app/app/components/button/primary_button_widget.dart';
+import 'package:dos_insect_app/app/components/dropdown/custom_dropdown_widget.dart';
+import 'package:dos_insect_app/app/components/gap/custom_gap_widget.dart';
+import 'package:dos_insect_app/app/components/textfield/custom_textfield_widget.dart';
+import 'package:dos_insect_app/app/components/textfield/expandable_textfield_widget.dart';
+import 'package:dos_insect_app/app/components/toast/toast_widget.dart';
+import 'package:dos_insect_app/app/config/constant.dart';
+import 'package:dos_insect_app/app/features/admin/detectable/domain/entities/detectable.dart';
+import 'package:dos_insect_app/app/features/admin/detectable/presentation/bloc/detectable_bloc.dart';
 import 'package:toastification/toastification.dart';
 
 class AdminEditDetectablePage extends StatefulWidget {
@@ -29,12 +30,15 @@ class AdminEditDetectablePage extends StatefulWidget {
 
 class _AdminEditDetectablePageState extends State<AdminEditDetectablePage> {
   late final TextEditingController nameController;
+  late final TextEditingController localNameController;
+  late final TextEditingController behaviorController;
+  late final TextEditingController specificLocationController;
+  late final TextEditingController habitatController;
+  late final TextEditingController slugController;
   late final TextEditingController appearanceController;
   late final TextEditingController scientificNameController;
-  late final TextEditingController dayFromController;
-  late final TextEditingController dayToController;
-  late final TextEditingController daysToRotController;
   late final TextEditingController descriptionController;
+  late bool _isActiveForDetection;
   final _formKey = GlobalKey<FormState>();
 
   late List<String> _existingImages;
@@ -47,7 +51,19 @@ class _AdminEditDetectablePageState extends State<AdminEditDetectablePage> {
   @override
   void initState() {
     super.initState();
+    _isActiveForDetection = widget.detectable.isActiveForDetection;
     nameController = TextEditingController(text: widget.detectable.name);
+    behaviorController = TextEditingController(
+      text: widget.detectable.behavior,
+    );
+    localNameController = TextEditingController(
+      text: widget.detectable.localName,
+    );
+    habitatController = TextEditingController(text: widget.detectable.habitat);
+    specificLocationController = TextEditingController(
+      text: widget.detectable.specificLocation,
+    );
+    slugController = TextEditingController(text: widget.detectable.slug);
     appearanceController = TextEditingController(
       text: widget.detectable.appearance,
     );
@@ -57,15 +73,6 @@ class _AdminEditDetectablePageState extends State<AdminEditDetectablePage> {
     scientificNameController = TextEditingController(
       text: widget.detectable.scientificName,
     );
-    dayFromController = TextEditingController(
-      text: widget.detectable.dayFrom.toString(),
-    );
-    dayToController = TextEditingController(
-      text: widget.detectable.dayTo.toString(),
-    );
-    daysToRotController = TextEditingController(
-      text: widget.detectable.daysToRot?.toString() ?? '',
-    );
 
     _existingImages = List.from(widget.detectable.imageUrls);
     _selectedThumbnail = widget.detectable.thumbnailUrl;
@@ -74,12 +81,14 @@ class _AdminEditDetectablePageState extends State<AdminEditDetectablePage> {
   @override
   void dispose() {
     nameController.dispose();
+    slugController.dispose();
     appearanceController.dispose();
     descriptionController.dispose();
     scientificNameController.dispose();
-    dayFromController.dispose();
-    dayToController.dispose();
-    daysToRotController.dispose();
+    localNameController.dispose();
+    behaviorController.dispose();
+    specificLocationController.dispose();
+    habitatController.dispose();
     super.dispose();
   }
 
@@ -172,15 +181,16 @@ class _AdminEditDetectablePageState extends State<AdminEditDetectablePage> {
           uid: widget.detectable.uid,
           userId: widget.detectable.userId,
           name: nameController.text.trim(),
+          behavior: behaviorController.text.trim(),
+          localName: localNameController.text.trim(),
+          habitat: habitatController.text.trim(),
+          specificLocation: specificLocationController.text.trim(),
+          slug: slugController.text.trim(),
           appearance: appearanceController.text.trim(),
-          dayFrom: int.parse(dayFromController.text.toString()),
-          dayTo: int.parse(dayToController.text.toString()),
-          daysToRot: daysToRotController.text.isEmpty
-              ? null
-              : int.parse(daysToRotController.text.toString()),
           scientificName: scientificNameController.text.trim(),
           description: descriptionController.text.trim(),
           createdAt: widget.detectable.createdAt,
+          isActiveForDetection: _isActiveForDetection,
           imageUrls: _existingImages,
           thumbnailUrl: widget.detectable.thumbnailUrl,
         ),
@@ -428,49 +438,48 @@ class _AdminEditDetectablePageState extends State<AdminEditDetectablePage> {
               ),
 
               buildTextField(
-                controller: appearanceController,
-                textFieldLabel: 'Appearance',
+                controller: localNameController,
+                textFieldLabel: 'Local name',
                 hintText: '',
                 validator: (v) => v?.trim().isEmpty ?? true ? 'Required' : null,
                 textType: TextInputType.text,
                 textFormat: [FilteringTextInputFormatter.singleLineFormatter],
               ),
 
-              Row(
-                children: [
-                  Expanded(
-                    child: buildTextField(
-                      controller: dayFromController,
-                      textFieldLabel: 'Day from',
-                      hintText: '',
-                      validator: (v) =>
-                          v?.trim().isEmpty ?? true ? 'Required' : null,
-                      textType: TextInputType.number,
-                      textFormat: [FilteringTextInputFormatter.digitsOnly],
-                    ),
-                  ),
-                  const XGap(gap: AppConstant.EDGE_GAP),
-                  Expanded(
-                    child: buildTextField(
-                      controller: dayToController,
-                      textFieldLabel: 'Day to',
-                      hintText: '',
-                      validator: (v) =>
-                          v?.trim().isEmpty ?? true ? 'Required' : null,
-                      textType: TextInputType.number,
-                      textFormat: [FilteringTextInputFormatter.digitsOnly],
-                    ),
-                  ),
-                ],
+              buildTextField(
+                controller: habitatController,
+                textFieldLabel: 'Habitat',
+                hintText: '',
+                validator: (v) => v?.trim().isEmpty ?? true ? 'Required' : null,
+                textType: TextInputType.text,
+                textFormat: [FilteringTextInputFormatter.singleLineFormatter],
               ),
 
               buildTextField(
-                controller: daysToRotController,
-                textFieldLabel: 'Days to rot (Optional)',
+                controller: behaviorController,
+                textFieldLabel: 'Behavior',
                 hintText: '',
-                validator: null,
-                textType: TextInputType.number,
-                textFormat: [FilteringTextInputFormatter.digitsOnly],
+                validator: (v) => v?.trim().isEmpty ?? true ? 'Required' : null,
+                textType: TextInputType.text,
+                textFormat: [FilteringTextInputFormatter.singleLineFormatter],
+              ),
+
+              buildTextField(
+                controller: specificLocationController,
+                textFieldLabel: 'Specific Location',
+                hintText: '',
+                validator: (v) => v?.trim().isEmpty ?? true ? 'Required' : null,
+                textType: TextInputType.text,
+                textFormat: [FilteringTextInputFormatter.singleLineFormatter],
+              ),
+
+              buildTextField(
+                controller: appearanceController,
+                textFieldLabel: 'Appearance',
+                hintText: '',
+                validator: (v) => v?.trim().isEmpty ?? true ? 'Required' : null,
+                textType: TextInputType.text,
+                textFormat: [FilteringTextInputFormatter.singleLineFormatter],
               ),
 
               Text(
@@ -487,7 +496,31 @@ class _AdminEditDetectablePageState extends State<AdminEditDetectablePage> {
                 hintText: '',
               ),
 
-              XGap(gap: AppConstant.GAP_LARGE),
+              const XGap(gap: AppConstant.EDGE_GAP),
+
+              buildTextField(
+                controller: slugController,
+                textFieldLabel: 'Slug name',
+                hintText: '',
+                validator: (v) => v?.trim().isEmpty ?? true ? 'Required' : null,
+                textType: TextInputType.text,
+                textFormat: [FilteringTextInputFormatter.singleLineFormatter],
+              ),
+
+              const XGap(gap: AppConstant.EDGE_GAP),
+
+              XDropdownField<bool>(
+                hintText: 'Active for Detection',
+                initialItem: _isActiveForDetection,
+                items: const [true, false],
+                excludeSelected: true,
+                itemToString: (v) => v == true ? 'Yes' : 'No',
+                onChanged: (v) {
+                  if (v != null) setState(() => _isActiveForDetection = v);
+                },
+              ),
+
+              const XGap(gap: AppConstant.GAP_LARGE),
 
               BlocBuilder<AdminDetectableBloc, AdminDetectableState>(
                 builder: (context, state) {
@@ -500,7 +533,7 @@ class _AdminEditDetectablePageState extends State<AdminEditDetectablePage> {
                 },
               ),
 
-              const SizedBox(height: 40),
+              const XGap(gap: AppConstant.GAP_LARGE * 2),
             ],
           ),
         ),
@@ -513,15 +546,25 @@ class _AdminEditDetectablePageState extends State<AdminEditDetectablePage> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('Delete Detectable', style: Theme.of(context).textTheme.bodyMedium!.copyWith(fontWeight: FontWeight.bold)),
+        title: Text(
+          'Delete Detectable',
+          style: Theme.of(
+            context,
+          ).textTheme.bodyMedium!.copyWith(fontWeight: FontWeight.bold),
+        ),
         content: Text(
           'Are you sure you want to delete "${widget.detectable.name}"?\nThis action cannot be undone.',
-          style: Theme.of(context).textTheme.bodySmall
+          style: Theme.of(context).textTheme.bodySmall,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text('Cancel', style: Theme.of(context).textTheme.bodySmall!.copyWith(color: AppConstant.DISABLED_COLOR)),
+            child: Text(
+              'Cancel',
+              style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                color: AppConstant.DISABLED_COLOR,
+              ),
+            ),
           ),
           TextButton(
             style: TextButton.styleFrom(
@@ -534,7 +577,12 @@ class _AdminEditDetectablePageState extends State<AdminEditDetectablePage> {
               Navigator.pop(context);
               Navigator.pop(context);
             },
-            child: Text('Delete', style: Theme.of(context).textTheme.bodySmall!.copyWith(color: Theme.of(context).colorScheme.onError)),
+            child: Text(
+              'Delete',
+              style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                color: Theme.of(context).colorScheme.onError,
+              ),
+            ),
           ),
         ],
       ),

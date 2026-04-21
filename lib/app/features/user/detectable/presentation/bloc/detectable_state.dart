@@ -9,7 +9,7 @@ final class UserDetectableInitialState extends UserDetectableState {}
 class UserDetectableLoadingState extends UserDetectableState {}
 
 class UserDetectableLoadedState extends UserDetectableState {
-  final List<UserDetectable> detectables;
+  final List<Detectable> detectables;
   UserDetectableLoadedState({required this.detectables});
 }
 
@@ -24,6 +24,6 @@ class UserErrorActionState extends UserDetectableActionState {
 }
 
 class NavigateToViewDetectableState extends UserDetectableActionState {
-  final UserDetectable detectable;
+  final Detectable detectable;
   NavigateToViewDetectableState({required this.detectable});
 }

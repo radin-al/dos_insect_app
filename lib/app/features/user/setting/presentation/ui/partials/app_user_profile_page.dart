@@ -2,14 +2,14 @@
 import 'dart:io';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:ripeness_detection_app/app/components/button/primary_button_widget.dart';
-import 'package:ripeness_detection_app/app/components/gap/custom_gap_widget.dart';
-import 'package:ripeness_detection_app/app/components/loading/loading_indicator.dart';
-import 'package:ripeness_detection_app/app/components/toast/toast_widget.dart';
-import 'package:ripeness_detection_app/app/config/constant.dart';
-import 'package:ripeness_detection_app/app/features/auth/domain/entities/app_user.dart';
-import 'package:ripeness_detection_app/app/features/user/setting/presentation/bloc/user_account_bloc.dart';
-import 'package:ripeness_detection_app/app/features/user/setting/presentation/widgets/custom_textfield_widget.dart';
+import 'package:dos_insect_app/app/components/button/primary_button_widget.dart';
+import 'package:dos_insect_app/app/components/gap/custom_gap_widget.dart';
+import 'package:dos_insect_app/app/components/loading/loading_indicator.dart';
+import 'package:dos_insect_app/app/components/toast/toast_widget.dart';
+import 'package:dos_insect_app/app/config/constant.dart';
+import 'package:dos_insect_app/app/features/auth/domain/entities/app_user.dart';
+import 'package:dos_insect_app/app/features/user/setting/presentation/bloc/user_account_bloc.dart';
+import 'package:dos_insect_app/app/features/user/setting/presentation/widgets/custom_textfield_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -312,19 +312,17 @@ void initState() {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      IgnorePointer(
-                        child: XAccountTextField(
-                          controller: nameController,
-                          placeholder: 'Name',
-                          // context: context,
-                        ),
+                      XAccountTextField(
+                        controller: nameController,
+                        placeholder: 'Name',
+                        // context: context,
                       ),
                       const XGap(gap: AppConstant.GAP_SMALL),
-                      Text(
-                        'Grade Level',
-                        style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                          fontSize: 13,
-                          color: AppConstant.DISABLED_COLOR,
+                      IgnorePointer(
+                        child: XAccountTextField(
+                          controller: emailController,
+                          placeholder: 'Email',
+                          // context: context,
                         ),
                       ),
                       const XGap(gap: AppConstant.GAP_LARGE),

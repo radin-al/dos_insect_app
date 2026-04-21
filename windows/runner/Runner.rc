@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "com.jrcoocl.dev" "\0"
-            VALUE "FileDescription", "ripeness_detection_app" "\0"
+            VALUE "FileDescription", "dos_insect_app" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "ripeness_detection_app" "\0"
+            VALUE "InternalName", "dos_insect_app" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2025 com.jrcoocl.dev. All rights reserved." "\0"
-            VALUE "OriginalFilename", "ripeness_detection_app.exe" "\0"
-            VALUE "ProductName", "ripeness_detection_app" "\0"
+            VALUE "OriginalFilename", "dos_insect_app.exe" "\0"
+            VALUE "ProductName", "dos_insect_app" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

@@ -1,6 +1,6 @@
 {
-    "name": "ripeness_detection_app",
-    "short_name": "ripeness_detection_app",
+    "name": "dos_insect_app",
+    "short_name": "dos_insect_app",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

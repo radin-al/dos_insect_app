@@ -1,5 +1,5 @@
 import 'package:image_picker/image_picker.dart';
-import 'package:ripeness_detection_app/app/features/admin/detectable/domain/entities/detectable.dart';
+import 'package:dos_insect_app/app/features/admin/detectable/domain/entities/detectable.dart';
 
 abstract class AdminDetectableRepository {
   Stream<List<Detectable>> getDetectablesData();

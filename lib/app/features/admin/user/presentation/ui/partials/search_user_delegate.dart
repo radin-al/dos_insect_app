@@ -1,9 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:ripeness_detection_app/app/components/loading/loading_indicator.dart';
-import 'package:ripeness_detection_app/app/features/auth/domain/entities/app_user.dart';
+import 'package:dos_insect_app/app/components/loading/loading_indicator.dart';
+import 'package:dos_insect_app/app/features/auth/domain/entities/app_user.dart';
 import 'package:flutter/material.dart';
-import 'package:ripeness_detection_app/app/config/constant.dart';
+import 'package:dos_insect_app/app/config/constant.dart';
 
 class AdminUserSearchDelegate extends SearchDelegate<AppUser?> {
   @override

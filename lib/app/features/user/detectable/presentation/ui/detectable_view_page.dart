@@ -1,21 +1,20 @@
 // ignore_for_file: deprecated_member_use, avoid_print, use_build_context_synchronously, unnecessary_underscores
+import 'package:dos_insect_app/app/features/admin/detectable/domain/entities/detectable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:insta_image_viewer/insta_image_viewer.dart';
-import 'package:ripeness_detection_app/app/components/button/back_button_widget.dart';
-import 'package:ripeness_detection_app/app/components/gap/custom_gap_widget.dart';
-import 'package:ripeness_detection_app/app/components/textfield/custom_textfield_widget.dart';
-import 'package:ripeness_detection_app/app/components/textfield/expandable_textfield_widget.dart';
-import 'package:ripeness_detection_app/app/components/toast/toast_widget.dart';
-import 'package:ripeness_detection_app/app/config/constant.dart';
-import 'package:ripeness_detection_app/app/features/user/detectable/domain/entities/detectable.dart';
-import 'package:ripeness_detection_app/app/features/user/detectable/presentation/bloc/detectable_bloc.dart';
+import 'package:dos_insect_app/app/components/button/back_button_widget.dart';
+import 'package:dos_insect_app/app/components/gap/custom_gap_widget.dart';
+import 'package:dos_insect_app/app/components/textfield/custom_textfield_widget.dart';
+import 'package:dos_insect_app/app/components/toast/toast_widget.dart';
+import 'package:dos_insect_app/app/config/constant.dart';
+import 'package:dos_insect_app/app/features/user/detectable/presentation/bloc/detectable_bloc.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:toastification/toastification.dart';
 
 class UserViewDetectablePage extends StatefulWidget {
-  final UserDetectable detectable;
+  final Detectable detectable;
   const UserViewDetectablePage({super.key, required this.detectable});
 
   @override
@@ -23,53 +22,50 @@ class UserViewDetectablePage extends StatefulWidget {
 }
 
 class _UserViewDetectablePageState extends State<UserViewDetectablePage> {
-  final bool _isEditMode = false;
-  late TextEditingController _nameController;
-  late TextEditingController _scientificNameController;
-  late TextEditingController _appearanceController;
-  late TextEditingController _descriptionController;
-  late TextEditingController _dayFromController;
-  late TextEditingController _dayToController;
-  late TextEditingController _daysToRotController;
-  late List<String> _imageUrls;
+  final bool isEditMode = false;
+  late TextEditingController nameController;
+  late TextEditingController scientificNameController;
+  late final TextEditingController localNameController;
+  late final TextEditingController behaviorController;
+  late final TextEditingController specificLocationController;
+  late final TextEditingController habitatController;
+  late TextEditingController appearanceController;
+  late TextEditingController descriptionController;
+  late List<String> imageUrls;
 
   final controller = PageController();
 
   @override
   void initState() {
     super.initState();
-    _imageUrls = List.from(widget.detectable.imageUrls);
+    imageUrls = List.from(widget.detectable.imageUrls);
 
-    _nameController = TextEditingController(text: widget.detectable.name);
-    _scientificNameController = TextEditingController(
+    nameController = TextEditingController(text: widget.detectable.name);
+    localNameController = TextEditingController(text: widget.detectable.localName);
+    behaviorController = TextEditingController(text: widget.detectable.behavior);
+    specificLocationController = TextEditingController(text: widget.detectable.specificLocation);
+    habitatController = TextEditingController(text: widget.detectable.habitat);
+    scientificNameController = TextEditingController(
       text: widget.detectable.scientificName,
     );
-    _appearanceController = TextEditingController(
+    appearanceController = TextEditingController(
       text: widget.detectable.appearance ?? '',
     );
-    _descriptionController = TextEditingController(
+    descriptionController = TextEditingController(
       text: widget.detectable.description,
-    );
-    _dayFromController = TextEditingController(
-      text: widget.detectable.dayFrom.toString(),
-    );
-    _dayToController = TextEditingController(
-      text: widget.detectable.dayTo.toString(),
-    );
-    _daysToRotController = TextEditingController(
-      text: widget.detectable.daysToRot?.toString() ?? '',
     );
   }
 
   @override
   void dispose() {
-    _nameController.dispose();
-    _scientificNameController.dispose();
-    _appearanceController.dispose();
-    _descriptionController.dispose();
-    _dayFromController.dispose();
-    _dayToController.dispose();
-    _daysToRotController.dispose();
+    nameController.dispose();
+    scientificNameController.dispose();
+    appearanceController.dispose();
+    descriptionController.dispose();
+    localNameController.dispose();
+    behaviorController.dispose();
+    specificLocationController.dispose();
+    habitatController.dispose();
     super.dispose();
   }
 
@@ -81,9 +77,7 @@ class _UserViewDetectablePageState extends State<UserViewDetectablePage> {
     return Scaffold(
       backgroundColor: colorScheme.background,
       appBar: AppBar(
-        title: Text(
-          widget.detectable.name,
-        ),
+        title: Text(widget.detectable.name),
         leading: Padding(
           padding: const EdgeInsets.only(left: AppConstant.GAP_SMALL),
           child: XBackButton(),
@@ -107,14 +101,14 @@ class _UserViewDetectablePageState extends State<UserViewDetectablePage> {
               child: Column(
                 children: [
                   const XGap(gap: AppConstant.EDGE_GAP),
-                  if (_imageUrls.isNotEmpty)
+                  if (imageUrls.isNotEmpty)
                     SizedBox(
                       height: 300,
                       child: PageView.builder(
                         controller: controller,
-                        itemCount: _imageUrls.length,
+                        itemCount: imageUrls.length,
                         itemBuilder: (context, index) {
-                          final url = _imageUrls[index];
+                          final url = imageUrls[index];
                           return InstaImageViewer(
                             child: Image.network(
                               url,
@@ -134,11 +128,10 @@ class _UserViewDetectablePageState extends State<UserViewDetectablePage> {
                   const XGap(gap: AppConstant.GAP_LARGE),
                   SmoothPageIndicator(
                     controller: controller,
-                    count: _imageUrls.length,
-
+                    count: imageUrls.length,
                     effect: ExpandingDotsEffect(
-                      dotHeight: 12,
-                      dotWidth: 12,
+                      dotHeight: AppConstant.GAP_SMALL,
+                      dotWidth: AppConstant.GAP_SMALL,
                       activeDotColor: AppConstant.TERTIARY_COLOR.withOpacity(
                         0.6,
                       ),
@@ -160,8 +153,8 @@ class _UserViewDetectablePageState extends State<UserViewDetectablePage> {
                     icon: Icons.grass_rounded,
                     title: 'Name',
                     value: widget.detectable.name,
-                    controller: _nameController,
-                    isEditMode: _isEditMode,
+                    controller: nameController,
+                    isEditMode: isEditMode,
                     validator: (v) =>
                         v?.trim().isEmpty ?? true ? 'Required' : null,
                   ),
@@ -170,100 +163,60 @@ class _UserViewDetectablePageState extends State<UserViewDetectablePage> {
                     icon: Icons.science_rounded,
                     title: 'Scientific Name',
                     value: widget.detectable.scientificName,
-                    controller: _scientificNameController,
-                    isEditMode: _isEditMode,
+                    controller: scientificNameController,
+                    isEditMode: isEditMode,
                     validator: (v) =>
                         v?.trim().isEmpty ?? true ? 'Required' : null,
                   ),
                   const XGap(gap: AppConstant.EDGE_GAP),
                   _buildInfoCard(
-                    icon: Icons.remove_red_eye_rounded,
-                    title: 'Appearance',
-                    value: widget.detectable.appearance ?? 'Not specified',
-                    controller: _appearanceController,
-                    isEditMode: _isEditMode,
-                  ),
-                  const XGap(gap: AppConstant.EDGE_GAP),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _buildInfoCard(
-                          icon: Icons.calendar_today_rounded,
-                          title: 'Day From',
-                          value: widget.detectable.dayFrom.toString(),
-                          controller: _dayFromController,
-                          isEditMode: _isEditMode,
-                          keyboardType: TextInputType.number,
-                          inputFormatters: [
-                            FilteringTextInputFormatter.digitsOnly,
-                          ],
-                          validator: (v) =>
-                              v?.trim().isEmpty ?? true ? 'Required' : null,
-                        ),
-                      ),
-                      const XGap(gap: AppConstant.EDGE_GAP),
-                      Expanded(
-                        child: _buildInfoCard(
-                          icon: Icons.calendar_month_rounded,
-                          title: 'Day To',
-                          value: widget.detectable.dayTo.toString(),
-                          controller: _dayToController,
-                          isEditMode: _isEditMode,
-                          keyboardType: TextInputType.number,
-                          inputFormatters: [
-                            FilteringTextInputFormatter.digitsOnly,
-                          ],
-                          validator: (v) =>
-                              v?.trim().isEmpty ?? true ? 'Required' : null,
-                        ),
-                      ),
-                    ],
+                    icon: Icons.translate_rounded,
+                    title: 'Local Name',
+                    value: widget.detectable.localName,
+                    controller: localNameController,
+                    isEditMode: isEditMode,
                   ),
                   const XGap(gap: AppConstant.EDGE_GAP),
                   _buildInfoCard(
-                    icon: Icons.timer_rounded,
-                    title: 'Days to Rot',
-                    value:
-                        widget.detectable.daysToRot?.toString() ??
-                        'Not specified',
-                    controller: _daysToRotController,
-                    isEditMode: _isEditMode,
-                    keyboardType: TextInputType.number,
-                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                    icon: Icons.visibility_rounded,
+                    title: 'Appearance',
+                    value: widget.detectable.appearance ?? 'Not specified',
+                    controller: appearanceController,
+                    isEditMode: isEditMode,
                   ),
-                  const XGap(gap: AppConstant.GAP_LARGE),
-                  Text(
-                    'Description',
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
+                  const XGap(gap: AppConstant.EDGE_GAP),
+                  _buildInfoCard(
+                    icon: Icons.forest_rounded,
+                    title: 'Habitat',
+                    value: widget.detectable.habitat,
+                    controller: habitatController,
+                    isEditMode: isEditMode,
                   ),
-                  const XGap(gap: AppConstant.GAP_SMALL),
-                  if (_isEditMode)
-                    XAutoSizeTextField(
-                      controller: _descriptionController,
-                      hintText: 'Enter description...',
-                      maxLines: 6,
-                    )
-                  else
-                    Card(
-                      elevation: 1,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(AppConstant.EDGE_GAP),
-                        child: Text(
-                          widget.detectable.description.isEmpty
-                              ? 'No description'
-                              : widget.detectable.description,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            height: 1.5,
-                          ),
-                        ),
-                      ),
-                    ),
-                  const XGap(gap: AppConstant.GAP_LARGE * 2),
+                  const XGap(gap: AppConstant.EDGE_GAP),
+                  _buildInfoCard(
+                    icon: Icons.location_on_rounded,
+                    title: 'Specific Location',
+                    value: widget.detectable.specificLocation,
+                    controller: specificLocationController,
+                    isEditMode: isEditMode,
+                  ),
+                  const XGap(gap: AppConstant.EDGE_GAP),
+                  _buildInfoCard(
+                    icon: Icons.psychology_rounded,
+                    title: 'Behavior',
+                    value: widget.detectable.behavior,
+                    controller: behaviorController,
+                    isEditMode: isEditMode,
+                  ),
+                  const XGap(gap: AppConstant.EDGE_GAP),
+                  _buildInfoCard(
+                    icon: Icons.description_rounded,
+                    title: 'Description',
+                    value: widget.detectable.description,
+                    controller: descriptionController,
+                    isEditMode: isEditMode,
+                  ),
+                  const XGap(gap: AppConstant.GAP_LARGE * 4),
                 ]),
               ),
             ),
@@ -296,12 +249,7 @@ class _UserViewDetectablePageState extends State<UserViewDetectablePage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    title,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
+                  Text(title, style: Theme.of(context).textTheme.bodySmall),
                   const XGap(gap: AppConstant.GAP_SMALL),
                   if (isEditMode)
                     XTextFormField(

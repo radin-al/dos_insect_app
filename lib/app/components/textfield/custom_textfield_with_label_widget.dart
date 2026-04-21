@@ -1,8 +1,8 @@
 // ignore_for_file: must_be_immutable, file_names
 import 'package:flutter/material.dart';
-import 'package:ripeness_detection_app/app/components/gap/custom_gap_widget.dart';
-import 'package:ripeness_detection_app/app/components/textfield/custom_textfield_widget.dart';
-import 'package:ripeness_detection_app/app/config/constant.dart';
+import 'package:dos_insect_app/app/components/gap/custom_gap_widget.dart';
+import 'package:dos_insect_app/app/components/textfield/custom_textfield_widget.dart';
+import 'package:dos_insect_app/app/config/constant.dart';
 
 class XTextFormFieldWithLabel extends StatelessWidget {
   final TextEditingController controller;

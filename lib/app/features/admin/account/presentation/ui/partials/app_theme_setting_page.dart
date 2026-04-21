@@ -1,11 +1,11 @@
 // ignore_for_file: deprecated_member_use
-import 'package:ripeness_detection_app/app/components/button/back_button_widget.dart';
-import 'package:ripeness_detection_app/app/config/constant.dart';
-import 'package:ripeness_detection_app/app/features/user/setting/presentation/widgets/custom_list_tile_theme_widget.dart';
+import 'package:dos_insect_app/app/components/button/back_button_widget.dart';
+import 'package:dos_insect_app/app/config/constant.dart';
+import 'package:dos_insect_app/app/features/user/setting/presentation/widgets/custom_list_tile_theme_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:provider/provider.dart';
-import 'package:ripeness_detection_app/app/services/theme/theme_service.dart';
+import 'package:dos_insect_app/app/services/theme/theme_service.dart';
 
 class AdminThemeSettingPage extends StatefulWidget {
   const AdminThemeSettingPage({super.key});

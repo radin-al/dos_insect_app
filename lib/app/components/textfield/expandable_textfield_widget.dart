@@ -2,7 +2,7 @@
 
 import 'package:auto_size_text_field/auto_size_text_field.dart';
 import 'package:flutter/material.dart';
-import 'package:ripeness_detection_app/app/config/constant.dart';
+import 'package:dos_insect_app/app/config/constant.dart';
 
 class XAutoSizeTextField extends StatelessWidget {
   final TextEditingController controller;
@@ -42,26 +42,26 @@ class XAutoSizeTextField extends StatelessWidget {
         ),
         fillColor: Theme.of(context).colorScheme.secondary,
         filled: true,
-        border: OutlineInputBorder(
+        border:  OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppConstant.BORDER_RADIUS_MEDIUM),
-          borderSide: BorderSide(
+          borderSide: !isReadOnly ? BorderSide(
             width: 1.5,
             color: AppConstant.DISABLED_COLOR.withOpacity(0.5),
-          ),
+          ) : BorderSide.none,
         ),
-        enabledBorder: OutlineInputBorder(
+        enabledBorder:  OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppConstant.BORDER_RADIUS_MEDIUM),
-          borderSide: BorderSide(
+          borderSide: !isReadOnly ?  BorderSide(
             width: 1.5,
             color: AppConstant.DISABLED_COLOR.withOpacity(0.2),
-          ),
+          ) : BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppConstant.BORDER_RADIUS_MEDIUM),
-          borderSide: BorderSide(
+          borderSide: !isReadOnly ?  BorderSide(
             color: AppConstant.DISABLED_COLOR.withOpacity(0.5),
             width: 1.5,
-          ),
+          ) : BorderSide.none,
         ),
       ),
     );

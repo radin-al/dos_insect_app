@@ -1,5 +1,5 @@
-import 'package:ripeness_detection_app/app/features/user/detectable/domain/entities/detectable.dart';
+import 'package:dos_insect_app/app/features/admin/detectable/domain/entities/detectable.dart';
 
 abstract class UserDetectableRepository {
-  Stream<List<UserDetectable>> getDetectablesData();
+  Stream<List<Detectable>> getDetectablesData();
 }

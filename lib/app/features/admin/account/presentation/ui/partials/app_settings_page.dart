@@ -1,11 +1,11 @@
 // ignore_for_file: deprecated_member_use
-import 'package:ripeness_detection_app/app/components/button/back_button_widget.dart';
-import 'package:ripeness_detection_app/app/components/gap/custom_gap_widget.dart';
-import 'package:ripeness_detection_app/app/config/constant.dart';
-import 'package:ripeness_detection_app/app/features/admin/account/presentation/bloc/admin_account_bloc.dart';
-import 'package:ripeness_detection_app/app/features/admin/account/presentation/widgets/custom_list_tile_widget.dart';
-import 'package:ripeness_detection_app/app/components/modal_button_widget.dart';
-import 'package:ripeness_detection_app/app/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:dos_insect_app/app/components/button/back_button_widget.dart';
+import 'package:dos_insect_app/app/components/gap/custom_gap_widget.dart';
+import 'package:dos_insect_app/app/config/constant.dart';
+import 'package:dos_insect_app/app/features/admin/account/presentation/bloc/admin_account_bloc.dart';
+import 'package:dos_insect_app/app/features/admin/account/presentation/widgets/custom_list_tile_widget.dart';
+import 'package:dos_insect_app/app/components/modal_button_widget.dart';
+import 'package:dos_insect_app/app/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

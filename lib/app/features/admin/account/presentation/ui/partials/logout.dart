@@ -1,8 +1,8 @@
 
-import 'package:ripeness_detection_app/app/components/loading/loading_indicator.dart';
-import 'package:ripeness_detection_app/app/config/constant.dart';
-import 'package:ripeness_detection_app/app/features/auth/presentation/bloc/auth_bloc.dart';
-import 'package:ripeness_detection_app/app/features/auth/presentation/ui/login_page.dart';
+import 'package:dos_insect_app/app/components/loading/loading_indicator.dart';
+import 'package:dos_insect_app/app/config/constant.dart';
+import 'package:dos_insect_app/app/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:dos_insect_app/app/features/auth/presentation/ui/login_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

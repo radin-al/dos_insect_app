@@ -1,87 +1,26 @@
 {
   "project_info": {
-    "project_number": "6227890922",
-    "project_id": "fruit-ripeness-database",
-    "storage_bucket": "fruit-ripeness-database.firebasestorage.app"
+    "project_number": "192565213187",
+    "project_id": "bugs-dos-app",
+    "storage_bucket": "bugs-dos-app.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:6227890922:android:6dd7399370bb5e65c5fd93",
+        "mobilesdk_app_id": "1:192565213187:android:9ee146fae7c5a466187636",
         "android_client_info": {
-          "package_name": "app.jrco13.dev.com"
+          "package_name": "com.jrcoocl.dev.dos_insect_app"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "6227890922-kc4dl0jlt0n80dmhn5c3223nm87mtgth.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "app.jrco13.dev.com",
-            "certificate_hash": "eb2892ca63c6d7a74d45bff6f6eff949a91a60f6"
-          }
-        },
-        {
-          "client_id": "6227890922-svqi6g6svvamd6f5mdnssevsv2upsnl5.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCmx6tEUDgai-ghKiNaEOoRV1NE3QDuXa4"
+          "current_key": "AIzaSyA71W290xBaEZ7QHJqGgrnpI53NCOFxX4o"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "6227890922-svqi6g6svvamd6f5mdnssevsv2upsnl5.apps.googleusercontent.com",
-              "client_type": 3
-            },
-            {
-              "client_id": "6227890922-i33m4a2b3rs45q90im131bfeb9ik9phs.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.jrco.dev.culturalDanceApp"
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:6227890922:android:6df8f5cb11788988c5fd93",
-        "android_client_info": {
-          "package_name": "com.jrcoocl.dev.ripeness_detection_app"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "6227890922-svqi6g6svvamd6f5mdnssevsv2upsnl5.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyCmx6tEUDgai-ghKiNaEOoRV1NE3QDuXa4"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "6227890922-svqi6g6svvamd6f5mdnssevsv2upsnl5.apps.googleusercontent.com",
-              "client_type": 3
-            },
-            {
-              "client_id": "6227890922-i33m4a2b3rs45q90im131bfeb9ik9phs.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.jrco.dev.culturalDanceApp"
-              }
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       }
     }

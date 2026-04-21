@@ -1,79 +1,76 @@
-import 'package:ripeness_detection_app/app/features/admin/detectable/domain/entities/detectable.dart';
+import 'package:dos_insect_app/app/features/admin/detectable/domain/entities/detectable.dart';
 
-class AdminDetectableModel extends Detectable {
-  const AdminDetectableModel({
+class DetectableModel extends Detectable {
+  const DetectableModel({
     required super.uid,
     required super.userId,
     required super.name,
     required super.appearance,
-    required super.dayFrom,
-    required super.dayTo,
+    required super.slug,
+    required super.isActiveForDetection,
     required super.scientificName,
     required super.description,
     required super.createdAt,
-    super.daysToRot,
     super.thumbnailUrl,
     super.imageUrls,
-    super.likes,
-    super.views,
+    required super.behavior,
+    required super.localName,
+    required super.habitat,
+    required super.specificLocation,
   });
 
-  factory AdminDetectableModel.fromJson(Map<String, dynamic> json) {
-  return AdminDetectableModel(
-    uid: json['uid'] as String?,
-    userId: json['userId'] as String?,
-    name: json['name'] as String,
-    scientificName: json['scientificName'] as String,
-    description: json['description'] as String,
-    appearance: json['appearance'] as String?,
-    thumbnailUrl: json['thumbnailUrl'] as String?,
-    imageUrls: (json['imageUrls'] as List<dynamic>? ?? [])
-        .map((e) => e.toString())
-        .toList(),
-    likes: (json['likes'] as List<dynamic>? ?? [])
-        .map((e) => e.toString())
-        .toList(),
-    views: (json['views'] as List<dynamic>? ?? [])
-        .map((e) => e.toString())
-        .toList(),
-    dayFrom: (json['dayFrom'] as num).toInt(),
-    dayTo: (json['dayTo'] as num).toInt(),
-    daysToRot: json['daysToRot'] == null
-        ? null
-        : (json['daysToRot'] as num).toInt(),
-    createdAt: DateTime.parse(json['createdAt'] as String),
-  );
-}
-
+  factory DetectableModel.fromJson(Map<String, dynamic> json) {
+    return DetectableModel(
+      uid: json['uid'] as String?,
+      userId: json['userId'] as String?,
+      name: json['name'] as String,
+      behavior: json['behavior'] as String,
+      localName: json['localName'] as String,
+      habitat: json['habitat'] as String,
+      specificLocation: json['specificLocation'] as String,
+      scientificName: json['scientificName'] as String,
+      description: json['description'] as String,
+      appearance: json['appearance'] as String?,
+      slug: json['slug'] as String,
+      isActiveForDetection: json['isActiveForDetection'] as bool,
+      thumbnailUrl: json['thumbnailUrl'] as String?,
+      imageUrls: (json['imageUrls'] as List<dynamic>? ?? [])
+          .map((e) => e.toString())
+          .toList(),
+      createdAt: DateTime.parse(json['createdAt'] as String),
+    );
+  }
 
   Map<String, dynamic> toJson() {
-  return {
-    'uid': uid,
-    'userId': userId,
-    'name': name,
-    'scientificName': scientificName,
-    'description': description,
-    'appearance': appearance,
-    'thumbnailUrl': thumbnailUrl,
-    'imageUrls': imageUrls,
-    'likes': likes,
-    'views': views,
-    'dayFrom': dayFrom,
-    'dayTo': dayTo,
-    'daysToRot': daysToRot,
-    'createdAt': createdAt.toIso8601String(),
-  };
-}
-
+    return {
+      'uid': uid,
+      'userId': userId,
+      'name': name,
+      'behavior': behavior,
+      'localName': localName,
+      'specificLocation': specificLocation,
+      'habitat': habitat,
+      'scientificName': scientificName,
+      'description': description,
+      'appearance': appearance,
+      'slug': slug,
+      'isActiveForDetection': isActiveForDetection,
+      'thumbnailUrl': thumbnailUrl,
+      'imageUrls': imageUrls,
+      'createdAt': createdAt.toIso8601String(),
+    };
+  }
 
   @override
-  AdminDetectableModel copyWith({
+  DetectableModel copyWith({
     String? uid,
     String? userId,
     String? thumbnailUrl,
     List<String>? imageUrls,
     String? name,
     String? appearance,
+    String? slug,
+    bool? isActiveForDetection,
     int? dayFrom,
     int? dayTo,
     String? scientificName,
@@ -82,22 +79,27 @@ class AdminDetectableModel extends Detectable {
     int? daysToRot,
     List<String>? likes,
     List<String>? views,
+    String? habitat,
+    String? specificLocation,
+    String? localName,
+    String? behavior
   }) {
-    return AdminDetectableModel(
+    return DetectableModel(
       uid: uid ?? this.uid,
       userId: userId ?? this.userId,
       thumbnailUrl: thumbnailUrl ?? this.thumbnailUrl,
       imageUrls: imageUrls ?? this.imageUrls,
       name: name ?? this.name,
+      habitat: habitat ?? this.habitat,
+      specificLocation: specificLocation ?? this.specificLocation,
+      localName: localName ?? this.localName,
+      behavior: behavior ?? this.behavior,
       appearance: appearance ?? this.appearance,
-      dayFrom: dayFrom ?? this.dayFrom,
-      dayTo: dayTo ?? this.dayTo,
+      slug: slug ?? this.slug,
+      isActiveForDetection: isActiveForDetection ?? this.isActiveForDetection,
       scientificName: scientificName ?? this.scientificName,
       description: description ?? this.description,
       createdAt: createdAt ?? this.createdAt,
-      daysToRot: daysToRot ?? this.daysToRot,
-      likes: likes ?? this.likes,
-      views: views ?? this.views,
     );
   }
 }

@@ -1,8 +1,8 @@
+import 'package:dos_insect_app/app/features/admin/detectable/data/models/admin_detectable_model.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:ripeness_detection_app/app/features/admin/detectable/data/datasources/detectable_data_sources.dart';
-import 'package:ripeness_detection_app/app/features/admin/detectable/data/models/admin_detectable_model.dart';
-import 'package:ripeness_detection_app/app/features/admin/detectable/domain/entities/detectable.dart';
-import 'package:ripeness_detection_app/app/features/admin/detectable/domain/repositories/detectable_repository.dart';
+import 'package:dos_insect_app/app/features/admin/detectable/data/datasources/detectable_data_sources.dart';
+import 'package:dos_insect_app/app/features/admin/detectable/domain/entities/detectable.dart';
+import 'package:dos_insect_app/app/features/admin/detectable/domain/repositories/detectable_repository.dart';
 
 class AdminDetectableRepositoryImpl implements AdminDetectableRepository {
   final AdminDetectableRemoteDataSource remoteDataSource;
@@ -24,15 +24,18 @@ class AdminDetectableRepositoryImpl implements AdminDetectableRepository {
     List<XFile> images,
     int thumbnailIndex,
   ) async {
-    final detectableModel = AdminDetectableModel(
+    final detectableModel = DetectableModel(
       uid: detectable.uid,
       userId: detectable.userId,
       name: detectable.name,
+      behavior: detectable.behavior,
+      localName: detectable.localName,
+      specificLocation: detectable.specificLocation,
+      habitat: detectable.habitat,
       appearance: detectable.appearance,
+      slug: detectable.slug,
+      isActiveForDetection: detectable.isActiveForDetection,
       scientificName: detectable.scientificName,
-      dayFrom: detectable.dayFrom,
-      dayTo: detectable.dayTo,
-      daysToRot: detectable.daysToRot,
       createdAt: detectable.createdAt,
       description: detectable.description,
       imageUrls: detectable.imageUrls,
@@ -52,15 +55,18 @@ class AdminDetectableRepositoryImpl implements AdminDetectableRepository {
     List<String> imagesToRemove,
     dynamic selectedThumbnail,
   ) async {
-    final detectableModel = AdminDetectableModel(
+    final detectableModel = DetectableModel(
       uid: detectable.uid,
       userId: detectable.userId,
       name: detectable.name,
+      behavior: detectable.behavior,
+      localName: detectable.localName,
+      specificLocation: detectable.specificLocation,
+      habitat: detectable.habitat,
       appearance: detectable.appearance,
+      isActiveForDetection: detectable.isActiveForDetection,
+      slug: detectable.slug,
       scientificName: detectable.scientificName,
-      dayFrom: detectable.dayFrom,
-      dayTo: detectable.dayTo,
-      daysToRot: detectable.daysToRot,
       createdAt: detectable.createdAt,
       description: detectable.description,
       imageUrls: detectable.imageUrls,

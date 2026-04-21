@@ -1,11 +1,11 @@
 // ignore_for_file: deprecated_member_use, avoid_types_as_parameter_names
+import 'package:dos_insect_app/app/features/admin/detectable/domain/entities/detectable.dart';
 import 'package:flutter/material.dart';
-import 'package:ripeness_detection_app/app/components/gap/custom_gap_widget.dart';
-import 'package:ripeness_detection_app/app/config/constant.dart';
-import 'package:ripeness_detection_app/app/features/user/detectable/domain/entities/detectable.dart';
+import 'package:dos_insect_app/app/components/gap/custom_gap_widget.dart';
+import 'package:dos_insect_app/app/config/constant.dart';
 
 class XBookCardWidget extends StatefulWidget {
-  final UserDetectable detectable;
+  final Detectable detectable;
   final VoidCallback onTap;
   final String currentUserId;
   final bool isToggleLikeFavorite;

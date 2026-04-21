@@ -1,22 +1,19 @@
 // ignore_for_file: deprecated_member_use, avoid_print
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:ripeness_detection_app/app/components/button/back_button_widget.dart';
-import 'package:ripeness_detection_app/app/components/button/primary_button_widget.dart';
-import 'package:ripeness_detection_app/app/components/gap/custom_gap_widget.dart';
-import 'package:ripeness_detection_app/app/components/loading/loading_indicator.dart';
-import 'package:ripeness_detection_app/app/config/constant.dart';
-import 'package:ripeness_detection_app/app/features/admin/account/presentation/widgets/custom_textfield_widget.dart';
-import 'package:ripeness_detection_app/app/features/admin/user/presentation/bloc/admin_user_bloc.dart';
-import 'package:ripeness_detection_app/app/features/auth/domain/entities/app_user.dart';
+import 'package:dos_insect_app/app/components/button/back_button_widget.dart';
+import 'package:dos_insect_app/app/components/button/primary_button_widget.dart';
+import 'package:dos_insect_app/app/components/gap/custom_gap_widget.dart';
+import 'package:dos_insect_app/app/components/loading/loading_indicator.dart';
+import 'package:dos_insect_app/app/config/constant.dart';
+import 'package:dos_insect_app/app/features/admin/account/presentation/widgets/custom_textfield_widget.dart';
+import 'package:dos_insect_app/app/features/admin/user/presentation/bloc/admin_user_bloc.dart';
+import 'package:dos_insect_app/app/features/auth/domain/entities/app_user.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AdminViewUserProfilePage extends StatefulWidget {
   final AppUser user;
-  const AdminViewUserProfilePage({
-    super.key,
-    required this.user,
-  });
+  const AdminViewUserProfilePage({super.key, required this.user});
 
   @override
   State<AdminViewUserProfilePage> createState() =>
@@ -104,7 +101,7 @@ class _AdminViewUserProfilePageState extends State<AdminViewUserProfilePage> {
   Widget build(BuildContext context) {
     return BlocListener<AdminUserBloc, AdminUserState>(
       listener: (context, state) {
-        if (state is AdminUserAccountDeletedState) {
+        if (state is AdminUpdatedUserState) {
           if (!mounted) return;
           Navigator.pop(context);
         }
@@ -165,24 +162,34 @@ class _AdminViewUserProfilePageState extends State<AdminViewUserProfilePage> {
                       XAccountTextField(
                         controller: nameController,
                         placeholder: 'Name',
-                        isReadOnly: true,
+                        isReadOnly: false,
                         // context: context,
                       ),
                       XAccountTextField(
                         controller: emailController,
                         placeholder: 'Email',
-                        isReadOnly: true,
+                        isReadOnly: false,
                       ),
                       const XGap(gap: AppConstant.GAP_LARGE),
-                      XButton(
-                        backgroundColor: Theme.of(
-                          context,
-                        ).colorScheme.onError.withOpacity(0.1),
-                        foregroundColor: Theme.of(context).colorScheme.onError,
-                        label: 'Delete user',
-                        isLoading: false,
-                        onTap: () {
-                          deleteUserConfirmation(widget.user);
+                      BlocBuilder<AdminUserBloc, AdminUserState>(
+                        builder: (context, state) {
+                          return XButton(
+                            label: 'Save Changes',
+                            isLoading: state is AdminUpdatingUserState,
+                            onTap: state is AdminUpdatingUserState
+                                ? () {}
+                                : () {
+                                    context.read<AdminUserBloc>().add(
+                                      AdminUpdateUserCredentialEvent(
+                                        user: AppUser(
+                                          uid: widget.user.uid,
+                                          email: emailController.text,
+                                          name: nameController.text,
+                                        ),
+                                      ),
+                                    );
+                                  },
+                          );
                         },
                       ),
                       const XGap(gap: AppConstant.GAP_LARGE),

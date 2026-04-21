@@ -1,16 +1,16 @@
 // ignore_for_file: deprecated_member_use, avoid_print, use_build_context_synchronously
 
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:ripeness_detection_app/app/components/button/icon_button.dart';
-import 'package:ripeness_detection_app/app/components/button/search_button_widget.dart';
-import 'package:ripeness_detection_app/app/components/gap/custom_gap_widget.dart';
-import 'package:ripeness_detection_app/app/components/loading/loading_indicator.dart';
-import 'package:ripeness_detection_app/app/components/toast/toast_widget.dart';
-import 'package:ripeness_detection_app/app/config/constant.dart';
-import 'package:ripeness_detection_app/app/features/admin/user/presentation/bloc/admin_user_bloc.dart';
-import 'package:ripeness_detection_app/app/features/admin/user/presentation/ui/partials/admin_view_user_profile_page.dart';
-import 'package:ripeness_detection_app/app/features/admin/user/presentation/ui/partials/search_user_delegate.dart';
-import 'package:ripeness_detection_app/app/features/auth/domain/entities/app_user.dart';
+import 'package:dos_insect_app/app/components/button/icon_button.dart';
+import 'package:dos_insect_app/app/components/button/search_button_widget.dart';
+import 'package:dos_insect_app/app/components/gap/custom_gap_widget.dart';
+import 'package:dos_insect_app/app/components/loading/loading_indicator.dart';
+import 'package:dos_insect_app/app/components/toast/toast_widget.dart';
+import 'package:dos_insect_app/app/config/constant.dart';
+import 'package:dos_insect_app/app/features/admin/user/presentation/bloc/admin_user_bloc.dart';
+import 'package:dos_insect_app/app/features/admin/user/presentation/ui/partials/admin_view_user_profile_page.dart';
+import 'package:dos_insect_app/app/features/admin/user/presentation/ui/partials/search_user_delegate.dart';
+import 'package:dos_insect_app/app/features/auth/domain/entities/app_user.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -160,6 +160,14 @@ class _AdminUserPageState extends State<AdminUserPage> {
                 toastType: ToastificationType.success,
                 color: Theme.of(context).colorScheme.primary,
               );
+            } else if (state is AdminUpdatedUserState) {
+              if (!mounted) return;
+              XToast.show(
+                context: context,
+                message: 'User updated',
+                toastType: ToastificationType.success,
+                color: Theme.of(context).colorScheme.primary,
+              );
             } else if (state is NavigateToUserProfileState) {
               if (!mounted) return;
               Navigator.push(
@@ -245,6 +253,7 @@ class _AdminUserPageState extends State<AdminUserPage> {
                                       );
                                     },
                                     leading: CircleAvatar(
+                                      backgroundColor: AppConstant.DISABLED_COLOR,
                                       child: CachedNetworkImage(
                                         imageUrl: user.profilePhoto!,
                                         imageBuilder:

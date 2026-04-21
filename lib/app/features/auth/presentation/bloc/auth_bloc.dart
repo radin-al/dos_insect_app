@@ -2,8 +2,9 @@
 
 import 'dart:async';
 import 'package:bloc/bloc.dart';
-import 'package:ripeness_detection_app/app/features/auth/domain/entities/app_user.dart';
-import 'package:ripeness_detection_app/app/features/auth/domain/repos/auth_repo.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:dos_insect_app/app/features/auth/domain/entities/app_user.dart';
+import 'package:dos_insect_app/app/features/auth/domain/repos/auth_repo.dart';
 import 'package:meta/meta.dart';
 
 part 'auth_event.dart';
@@ -33,15 +34,34 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
   AppUser? get currentUser => _currentUser;
 
+  // FutureOr<void> authInitial(AuthEvent event, Emitter<AuthState> emit) async {
+  //   emit(AuthLoadingState());
+
+  //   final AppUser? user = await authRepo.getCurrentUser();
+
+  //   if (user != null) {
+  //     _currentUser = user;
+  //     emit(AuthenticatedState(user: user));
+  //   } else {
+  //     emit(UnauthenticatedState());
+  //   }
+  // }
   FutureOr<void> authInitial(AuthEvent event, Emitter<AuthState> emit) async {
     emit(AuthLoadingState());
 
-    final AppUser? user = await authRepo.getCurrentUser();
+    try {
+      final AppUser? user = await authRepo.getCurrentUser();
 
-    if (user != null) {
-      _currentUser = user;
-      emit(AuthenticatedState(user: user));
-    } else {
+      if (user != null) {
+        _currentUser = user;
+        emit(AuthenticatedState(user: user));
+      } else {
+        emit(UnauthenticatedState());
+      }
+    } catch (e) {
+      // Covers the case where the account was deleted by admin while user was
+      // logged in — the pending deletion check in getCurrentUser will throw.
+      emit(AuthErrorState(message: e.toString()));
       emit(UnauthenticatedState());
     }
   }
@@ -86,10 +106,31 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
       emit(AccountCreatedState());
       emit(UnauthenticatedState());
+    } on FirebaseAuthException catch (e) {
+      // Optional: you can handle again here if you prefer bloc-level messages
+      emit(AuthErrorState(message: _mapFirebaseAuthError(e)));
+      emit(UnauthenticatedState());
     } catch (e) {
       print(e.toString());
-      emit(AuthErrorState(message: e.toString()));
+      emit(
+        AuthErrorState(message: e.toString().replaceFirst('Exception: ', '')),
+      );
       emit(UnauthenticatedState());
+    }
+  }
+
+  String _mapFirebaseAuthError(FirebaseAuthException e) {
+    switch (e.code) {
+      case 'email-already-in-use':
+        return 'This email is already taken.';
+      case 'weak-password':
+        return 'Password should be at least 6 characters.';
+      case 'invalid-email':
+        return 'Invalid email format.';
+      case 'operation-not-allowed':
+        return 'Sign-up is currently disabled.';
+      default:
+        return e.message ?? 'Registration failed (${e.code})';
     }
   }
 

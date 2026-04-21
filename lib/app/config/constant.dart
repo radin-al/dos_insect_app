@@ -3,7 +3,7 @@ import 'package:flutter/cupertino.dart';
 
 class AppConstant {
   // APP NAME
-  static const String APP_NAME = 'EBook';
+  static const String APP_NAME = 'BugsDOS';
 
   // APP LOGO PATH
   static const String APP_LOGO_PATH = 'lib/core/assets/icons/app_logo.png';
@@ -15,7 +15,7 @@ class AppConstant {
   static const C3 = Color(0xFFf895c4);
   static const C4 = Color(0xFF7ed9b8);
 
-  static const Color PRIMARY_COLOR = Color(0xFF06923E);
+  static const Color PRIMARY_COLOR = Color(0xFFffbbba);
   static const Color SECONDARY_COLOR = Color(0xFF1c1c1e);
   static const Color TERTIARY_COLOR = Color(0xFF757575);
   // static const Color ON_DARK_SURFACE = Color(0xFF262626);

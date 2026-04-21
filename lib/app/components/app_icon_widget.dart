@@ -1,6 +1,6 @@
 
 import 'package:flutter/material.dart';
-import 'package:ripeness_detection_app/app/config/constant.dart';
+import 'package:dos_insect_app/app/config/constant.dart';
 
 class XAppIcon extends StatelessWidget {
   const XAppIcon({super.key});

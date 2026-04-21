@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'package:bloc/bloc.dart';
-import 'package:ripeness_detection_app/app/features/admin/account/data/account_repository_impl.dart';
-import 'package:ripeness_detection_app/app/features/auth/domain/entities/app_user.dart';
-import 'package:ripeness_detection_app/app/features/auth/domain/repos/auth_repo.dart';
+import 'package:dos_insect_app/app/features/admin/account/data/account_repository_impl.dart';
+import 'package:dos_insect_app/app/features/auth/domain/entities/app_user.dart';
+import 'package:dos_insect_app/app/features/auth/domain/repos/auth_repo.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:meta/meta.dart';
 

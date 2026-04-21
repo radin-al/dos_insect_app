@@ -1,7 +1,7 @@
 import 'package:bloc/bloc.dart';
-import 'package:ripeness_detection_app/app/core/utils/user_role.dart';
-import 'package:ripeness_detection_app/app/features/admin/user/domain/repositories/user_repository.dart';
-import 'package:ripeness_detection_app/app/features/auth/domain/entities/app_user.dart';
+import 'package:dos_insect_app/app/core/utils/user_role.dart';
+import 'package:dos_insect_app/app/features/admin/user/domain/repositories/user_repository.dart';
+import 'package:dos_insect_app/app/features/auth/domain/entities/app_user.dart';
 import 'package:meta/meta.dart';
 
 part 'admin_user_event.dart';
@@ -34,6 +34,21 @@ class AdminUserBloc extends Bloc<AdminUserEvent, AdminUserState> {
       emit(AdminUserError(message: error));
     }
   });
+
+    on<AdminUpdateUserCredentialEvent>((event, emit) async {
+    emit(AdminUpdatingUserState());
+    try {
+      await repository.updateUserName(event.user);
+
+      emit(AdminUpdatedUserState());
+    } catch (e) {
+      final String message = e.toString();
+      emit(
+        AdminUserError(
+          message: 'Failed to update user credentials: $message.',
+        ),
+      );
+    }  });
 
   on<NavigateToUserProfileEvent>((event, emit) async {
     emit(NavigateToUserProfileState(user: event.user));

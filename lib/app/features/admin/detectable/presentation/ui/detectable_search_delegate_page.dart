@@ -1,8 +1,7 @@
-
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:ripeness_detection_app/app/features/admin/detectable/domain/entities/detectable.dart';
+import 'package:dos_insect_app/app/features/admin/detectable/domain/entities/detectable.dart';
 import 'package:flutter/material.dart';
-import 'package:ripeness_detection_app/app/config/constant.dart';
+import 'package:dos_insect_app/app/config/constant.dart';
 
 class AdminTestSearchDelegate extends SearchDelegate<Detectable?> {
   @override
@@ -51,9 +50,7 @@ class AdminTestSearchDelegate extends SearchDelegate<Detectable?> {
 
   Widget _buildSearchResults() {
     return StreamBuilder<QuerySnapshot>(
-      stream: FirebaseFirestore.instance
-          .collection('detectables')
-          .snapshots(),
+      stream: FirebaseFirestore.instance.collection('detectables').snapshots(),
       builder: (context, snapshot) {
         if (!snapshot.hasData) {
           return const Center(child: CircularProgressIndicator());
@@ -65,7 +62,9 @@ class AdminTestSearchDelegate extends SearchDelegate<Detectable?> {
             .where((doc) {
               final data = doc.data() as Map<String, dynamic>;
               final name = (data['name'] ?? '').toString().toLowerCase();
-              final appearance = (data['appearance'] ?? '').toString().toLowerCase();
+              final appearance = (data['appearance'] ?? '')
+                  .toString()
+                  .toLowerCase();
               final q = query.toLowerCase();
 
               return name.contains(q) || appearance.contains(q);
@@ -76,6 +75,12 @@ class AdminTestSearchDelegate extends SearchDelegate<Detectable?> {
                 uid: doc.id,
                 userId: json['userId'] as String?,
                 name: json['name'] as String? ?? '',
+                behavior: json['behavior'] as String? ?? '',
+                localName: json['localName'] as String? ?? '',
+                habitat: json['habitat'] as String? ?? '',
+                specificLocation: json['specificLocation'] as String? ?? '',
+                slug: json['slug'] as String,
+                isActiveForDetection: json['isActiveForDetection'] as bool,
                 scientificName: json['scientificName'] as String? ?? '',
                 description: json['description'] as String? ?? '',
                 appearance: json['appearance'] as String?,
@@ -83,17 +88,6 @@ class AdminTestSearchDelegate extends SearchDelegate<Detectable?> {
                 imageUrls: (json['imageUrls'] as List<dynamic>? ?? [])
                     .map((e) => e.toString())
                     .toList(),
-                likes: (json['likes'] as List<dynamic>? ?? [])
-                    .map((e) => e.toString())
-                    .toList(),
-                views: (json['views'] as List<dynamic>? ?? [])
-                    .map((e) => e.toString())
-                    .toList(),
-                dayFrom: (json['dayFrom'] as num?)?.toInt() ?? 0,
-                dayTo: (json['dayTo'] as num?)?.toInt() ?? 0,
-                daysToRot: json['daysToRot'] == null
-                    ? null
-                    : (json['daysToRot'] as num).toInt(),
                 createdAt: json['createdAt'] != null
                     ? DateTime.tryParse(json['createdAt'].toString()) ??
                           DateTime.now()

@@ -2,8 +2,8 @@
 
 import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:ripeness_detection_app/app/features/auth/domain/entities/app_user.dart';
-import 'package:ripeness_detection_app/app/features/user/setting/domain/repo/account_repository.dart';
+import 'package:dos_insect_app/app/features/auth/domain/entities/app_user.dart';
+import 'package:dos_insect_app/app/features/user/setting/domain/repo/account_repository.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';

@@ -1,6 +1,6 @@
 
 
-import 'package:ripeness_detection_app/app/core/utils/user_role.dart';
+import 'package:dos_insect_app/app/core/utils/user_role.dart';
 
 extension UserRoleX on UserRole {
   String get value {

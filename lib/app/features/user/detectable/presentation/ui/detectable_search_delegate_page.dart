@@ -1,10 +1,10 @@
 
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:ripeness_detection_app/app/features/user/detectable/domain/entities/detectable.dart';
+import 'package:dos_insect_app/app/features/admin/detectable/domain/entities/detectable.dart';
 import 'package:flutter/material.dart';
-import 'package:ripeness_detection_app/app/config/constant.dart';
+import 'package:dos_insect_app/app/config/constant.dart';
 
-class UserSearchDelegate extends SearchDelegate<UserDetectable?> {
+class UserSearchDelegate extends SearchDelegate<Detectable?> {
   @override
   ThemeData appBarTheme(BuildContext context) {
     final theme = Theme.of(context);
@@ -53,6 +53,7 @@ class UserSearchDelegate extends SearchDelegate<UserDetectable?> {
     return StreamBuilder<QuerySnapshot>(
       stream: FirebaseFirestore.instance
           .collection('detectables')
+          .where('isActiveForDetection', isEqualTo: true)
           .snapshots(),
       builder: (context, snapshot) {
         if (!snapshot.hasData) {
@@ -72,10 +73,15 @@ class UserSearchDelegate extends SearchDelegate<UserDetectable?> {
             })
             .map((doc) {
               final json = doc.data() as Map<String, dynamic>;
-              return UserDetectable(
+              return Detectable(
                 uid: doc.id,
                 userId: json['userId'] as String?,
+                behavior: json['behavior'] as String? ?? '',
+                localName: json['localName'] as String? ?? '',
+                habitat: json['habitat'] as String? ?? '',
                 name: json['name'] as String? ?? '',
+                slug: json['slug'] as String? ?? '',
+                specificLocation: json['specificLocation'] as String? ?? '',
                 scientificName: json['scientificName'] as String? ?? '',
                 description: json['description'] as String? ?? '',
                 appearance: json['appearance'] as String?,
@@ -83,21 +89,11 @@ class UserSearchDelegate extends SearchDelegate<UserDetectable?> {
                 imageUrls: (json['imageUrls'] as List<dynamic>? ?? [])
                     .map((e) => e.toString())
                     .toList(),
-                likes: (json['likes'] as List<dynamic>? ?? [])
-                    .map((e) => e.toString())
-                    .toList(),
-                views: (json['views'] as List<dynamic>? ?? [])
-                    .map((e) => e.toString())
-                    .toList(),
-                dayFrom: (json['dayFrom'] as num?)?.toInt() ?? 0,
-                dayTo: (json['dayTo'] as num?)?.toInt() ?? 0,
-                daysToRot: json['daysToRot'] == null
-                    ? null
-                    : (json['daysToRot'] as num).toInt(),
                 createdAt: json['createdAt'] != null
                     ? DateTime.tryParse(json['createdAt'].toString()) ??
                           DateTime.now()
                     : DateTime.now(),
+                isActiveForDetection: json['isActiveForDetection'] as bool,
               );
             })
             .toList();

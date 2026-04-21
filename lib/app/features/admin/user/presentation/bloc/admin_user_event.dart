@@ -10,6 +10,12 @@ class AdminDeleteUserAccountEvent extends AdminUserEvent {
   AdminDeleteUserAccountEvent({required this.uid});
 }
 
+class AdminUpdateUserCredentialEvent extends AdminUserEvent {
+  final AppUser user;
+  AdminUpdateUserCredentialEvent({required this.user});
+}
+
+
 class NavigateToUserProfileEvent extends AdminUserEvent {
   final AppUser user;
   NavigateToUserProfileEvent({required this.user});

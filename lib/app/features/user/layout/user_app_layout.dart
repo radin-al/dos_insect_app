@@ -1,16 +1,16 @@
 
 import 'package:fluentui_icons/fluentui_icons.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:lucide_icons/lucide_icons.dart';
-import 'package:ripeness_detection_app/app/components/loading/loading_indicator.dart';
-import 'package:ripeness_detection_app/app/features/auth/presentation/bloc/auth_bloc.dart';
-import 'package:ripeness_detection_app/app/features/auth/presentation/ui/login_page.dart';
-import 'package:ripeness_detection_app/app/features/user/camera/presentation/ui/presentation/ui/single_image_screen.dart';
-import 'package:ripeness_detection_app/app/features/user/dashboard/presentation/ui/user_dashboard_page.dart';
-import 'package:ripeness_detection_app/app/features/user/detectable/presentation/ui/detectable_page.dart';
-import 'package:ripeness_detection_app/app/features/user/setting/presentation/ui/user_account_page.dart';
+import 'package:dos_insect_app/app/components/loading/loading_indicator.dart';
+import 'package:dos_insect_app/app/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:dos_insect_app/app/features/auth/presentation/ui/login_page.dart';
+import 'package:dos_insect_app/app/features/user/camera/presentation/ui/presentation/ui/single_image_screen.dart';
+import 'package:dos_insect_app/app/features/user/dashboard/presentation/ui/user_dashboard_page.dart';
+import 'package:dos_insect_app/app/features/user/detectable/presentation/ui/detectable_page.dart';
+import 'package:dos_insect_app/app/features/user/setting/presentation/ui/user_account_page.dart';
 
 class UserAppLayout extends StatefulWidget {
   const UserAppLayout({super.key});
@@ -54,13 +54,13 @@ class _UserAppLayoutState extends State<UserAppLayout> {
           label: 'Dashboard',
         ),
         BottomNavigationBarItem(
-          icon: Icon(LucideIcons.camera),
-          activeIcon: Icon(LucideIcons.camera),
-          label: 'Camera',
+          icon: Icon(CupertinoIcons.camera),
+          activeIcon: Icon(CupertinoIcons.camera_fill),
+          label: 'Classify',
         ),
         BottomNavigationBarItem(
-          icon: Icon(LucideIcons.scan),
-          activeIcon: Icon(LucideIcons.scan),
+          icon: Icon(FluentSystemIcons.ic_fluent_leaf_two_regular),
+          activeIcon: Icon(FluentSystemIcons.ic_fluent_leaf_two_filled),
           label: 'Detectable',
         ),
         BottomNavigationBarItem(

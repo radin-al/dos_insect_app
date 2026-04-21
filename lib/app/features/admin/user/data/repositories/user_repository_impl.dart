@@ -1,8 +1,8 @@
 
-import 'package:ripeness_detection_app/app/core/utils/user_role.dart';
-import 'package:ripeness_detection_app/app/features/admin/user/data/datasource/user_remote_data_source.dart';
-import 'package:ripeness_detection_app/app/features/admin/user/domain/repositories/user_repository.dart';
-import 'package:ripeness_detection_app/app/features/auth/domain/entities/app_user.dart';
+import 'package:dos_insect_app/app/core/utils/user_role.dart';
+import 'package:dos_insect_app/app/features/admin/user/data/datasource/user_remote_data_source.dart';
+import 'package:dos_insect_app/app/features/admin/user/domain/repositories/user_repository.dart';
+import 'package:dos_insect_app/app/features/auth/domain/entities/app_user.dart';
 
 class UserRepositoryImpl implements AdminUserRepository {
   final UserRemoteDataSourceImpl remoteDataSource;
@@ -17,5 +17,10 @@ class UserRepositoryImpl implements AdminUserRepository {
   @override
   Future<void> deleteUserAccount(String uid) async {
     return await remoteDataSource.deleteUserAccount(uid);
+  }
+
+  @override
+  Future<void> updateUserName(AppUser? user) async {
+    return await remoteDataSource.updateUserName(user);
   }
 }

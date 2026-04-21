@@ -1,4 +1,4 @@
-# ripeness_detection_app
+# dos_insect_app
 
 A new Flutter project.
 
@@ -15,5 +15,5 @@ For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
 # Arabic-Sign-Language-App
-# ripeness_detection_app
+# dos_insect_app
 # ClientFruitRipenessDetectionApp

@@ -1,8 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:ripeness_detection_app/app/core/utils/user_role.dart';
-import 'package:ripeness_detection_app/app/features/admin/user/domain/repositories/user_repository.dart';
-import 'package:ripeness_detection_app/app/features/auth/domain/entities/app_user.dart';
-import 'package:ripeness_detection_app/app/features/auth/domain/entities/app_user_role.dart';
+import 'package:dos_insect_app/app/core/utils/user_role.dart';
+import 'package:dos_insect_app/app/features/admin/user/domain/repositories/user_repository.dart';
+import 'package:dos_insect_app/app/features/auth/domain/entities/app_user.dart';
+import 'package:dos_insect_app/app/features/auth/domain/entities/app_user_role.dart';
 import 'package:firebase_auth/firebase_auth.dart' hide User;
 
 class UserRemoteDataSourceImpl implements AdminUserRepository {
@@ -20,10 +20,21 @@ class UserRemoteDataSourceImpl implements AdminUserRepository {
         // .orderBy('createdAt', descending: true)
         .snapshots()
         .map(
-          (snapshot) => snapshot.docs
-              .map((doc) => AppUser.fromJson(doc.data()))
-              .toList(),
+          (snapshot) =>
+              snapshot.docs.map((doc) => AppUser.fromJson(doc.data())).toList(),
         );
+  }
+
+  @override
+  Future<void> updateUserName(AppUser? user) async {
+    try {
+      await firestore.collection('users').doc(user!.uid).update({
+        'name': user.name,
+        'email': user.email,
+      });
+    } catch (e) {
+      throw Exception("Failed to update user name: $e");
+    }
   }
 
   @override
@@ -31,7 +42,23 @@ class UserRemoteDataSourceImpl implements AdminUserRepository {
     try {
       if (uid.isEmpty) throw Exception('UID can\'t be null or empty.');
 
-      await FirebaseFirestore.instance.collection("users").doc(uid).delete();
+      final batch = FirebaseFirestore.instance.batch();
+
+      // Delete user's Firestore document
+      final userRef = FirebaseFirestore.instance.collection("users").doc(uid);
+      batch.delete(userRef);
+
+      // Queue Auth deletion for when that user next signs in
+      final pendingRef = FirebaseFirestore.instance
+          .collection("pending_deletions")
+          .doc(uid);
+      batch.set(pendingRef, {
+        'uid': uid,
+        'deletedAt': FieldValue.serverTimestamp(),
+        'deletedBy': FirebaseAuth.instance.currentUser?.uid,
+      });
+
+      await batch.commit();
     } catch (e) {
       throw Exception('Failed to delete user account: $e');
     }

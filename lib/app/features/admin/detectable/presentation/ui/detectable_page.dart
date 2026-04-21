@@ -4,16 +4,16 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
-import 'package:ripeness_detection_app/app/components/button/search_button_widget.dart';
-import 'package:ripeness_detection_app/app/components/gap/custom_gap_widget.dart';
-import 'package:ripeness_detection_app/app/components/loading/loading_indicator.dart';
-import 'package:ripeness_detection_app/app/components/toast/toast_widget.dart';
-import 'package:ripeness_detection_app/app/config/constant.dart';
-import 'package:ripeness_detection_app/app/features/admin/detectable/presentation/bloc/detectable_bloc.dart';
-import 'package:ripeness_detection_app/app/features/admin/detectable/presentation/ui/detectable_create_page.dart';
-import 'package:ripeness_detection_app/app/features/admin/detectable/presentation/ui/detectable_edit_page.dart';
-import 'package:ripeness_detection_app/app/features/admin/detectable/presentation/ui/detectable_search_delegate_page.dart';
-import 'package:ripeness_detection_app/app/features/admin/detectable/presentation/widgets/detectable_tile_widget.dart';
+import 'package:dos_insect_app/app/components/button/search_button_widget.dart';
+import 'package:dos_insect_app/app/components/gap/custom_gap_widget.dart';
+import 'package:dos_insect_app/app/components/loading/loading_indicator.dart';
+import 'package:dos_insect_app/app/components/toast/toast_widget.dart';
+import 'package:dos_insect_app/app/config/constant.dart';
+import 'package:dos_insect_app/app/features/admin/detectable/presentation/bloc/detectable_bloc.dart';
+import 'package:dos_insect_app/app/features/admin/detectable/presentation/ui/detectable_create_page.dart';
+import 'package:dos_insect_app/app/features/admin/detectable/presentation/ui/detectable_edit_page.dart';
+import 'package:dos_insect_app/app/features/admin/detectable/presentation/ui/detectable_search_delegate_page.dart';
+import 'package:dos_insect_app/app/features/admin/detectable/presentation/widgets/detectable_tile_widget.dart';
 import 'package:toastification/toastification.dart';
 
 class AdminDetectablePage extends StatefulWidget {

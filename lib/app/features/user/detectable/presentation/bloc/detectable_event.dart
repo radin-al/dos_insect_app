@@ -6,6 +6,6 @@ class UserLoadDetectableEvent extends UserDetectableEvent {}
 class LoadYearLevelsEvent extends UserDetectableEvent {}
 
 class NavigateToViewDetectableEvent extends UserDetectableEvent {
-  final UserDetectable detectable;
+  final Detectable detectable;
   NavigateToViewDetectableEvent({required this.detectable});
 }

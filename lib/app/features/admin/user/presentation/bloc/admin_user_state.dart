@@ -28,3 +28,6 @@ class NavigateToUserProfileState extends AdminUserActionState {
   final AppUser user;
   NavigateToUserProfileState({required this.user});
 }
+final class AdminUpdatingUserState extends AdminUserActionState {}
+
+final class AdminUpdatedUserState extends AdminUserActionState {}

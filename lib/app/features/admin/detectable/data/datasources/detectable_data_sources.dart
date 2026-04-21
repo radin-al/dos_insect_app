@@ -1,18 +1,28 @@
 import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:ripeness_detection_app/app/features/admin/detectable/data/models/admin_detectable_model.dart';
+import 'package:dos_insect_app/app/features/admin/detectable/data/models/admin_detectable_model.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
 
 abstract class AdminDetectableRemoteDataSource {
-  Stream<List<AdminDetectableModel>> getDetectablesData();
-  Future<void> createDetectable(AdminDetectableModel detectable, List<XFile> images, int thumbnailIndex);
-  Future<void> updateDetectable(AdminDetectableModel detectable, List<XFile> additionalImages, List<String> imagesToRemove, dynamic selectedThumbnail);
+  Stream<List<DetectableModel>> getDetectablesData();
+  Future<void> createDetectable(
+    DetectableModel detectable,
+    List<XFile> images,
+    int thumbnailIndex,
+  );
+  Future<void> updateDetectable(
+    DetectableModel detectable,
+    List<XFile> additionalImages,
+    List<String> imagesToRemove,
+    dynamic selectedThumbnail,
+  );
   Future<void> deleteDetectable(String bookUID);
 }
 
-class AdminDetectableRemoteDataSourceImpl implements AdminDetectableRemoteDataSource {
+class AdminDetectableRemoteDataSourceImpl
+    implements AdminDetectableRemoteDataSource {
   final FirebaseFirestore firestore;
   final SupabaseClient supabase;
   static const String imagesBucket = 'detectable_images';
@@ -24,7 +34,7 @@ class AdminDetectableRemoteDataSourceImpl implements AdminDetectableRemoteDataSo
        supabase = supabase ?? Supabase.instance.client;
 
   @override
-  Stream<List<AdminDetectableModel>> getDetectablesData() {
+  Stream<List<DetectableModel>> getDetectablesData() {
     return firestore
         .collection('detectables')
         // .where('categoryName', isEqualTo: categoryName)
@@ -32,14 +42,14 @@ class AdminDetectableRemoteDataSourceImpl implements AdminDetectableRemoteDataSo
         .snapshots()
         .map(
           (snapshot) => snapshot.docs
-              .map((doc) => AdminDetectableModel.fromJson(doc.data()))
+              .map((doc) => DetectableModel.fromJson(doc.data()))
               .toList(),
         );
   }
 
   @override
   Future<void> createDetectable(
-    AdminDetectableModel detectable,
+    DetectableModel detectable,
     List<XFile> images,
     int thumbnailIndex,
   ) async {
@@ -60,7 +70,9 @@ class AdminDetectableRemoteDataSourceImpl implements AdminDetectableRemoteDataSo
         final uniqueName = generateUniqueFileName(image);
         final path = '${docRef.id}/$uniqueName';
         await supabase.storage.from(imagesBucket).upload(path, file);
-        final publicUrl = supabase.storage.from(imagesBucket).getPublicUrl(path);
+        final publicUrl = supabase.storage
+            .from(imagesBucket)
+            .getPublicUrl(path);
         imageUrls.add(publicUrl);
       }
 
@@ -85,7 +97,10 @@ class AdminDetectableRemoteDataSourceImpl implements AdminDetectableRemoteDataSo
   @override
   Future<void> deleteDetectable(String detectableUid) async {
     try {
-      final doc = await firestore.collection('detectables').doc(detectableUid).get();
+      final doc = await firestore
+          .collection('detectables')
+          .doc(detectableUid)
+          .get();
       if (doc.exists) {
         final data = doc.data()!;
         final imageUrls = List<String>.from(data['imageUrls'] ?? []);
@@ -104,7 +119,12 @@ class AdminDetectableRemoteDataSourceImpl implements AdminDetectableRemoteDataSo
   }
 
   @override
-  Future<void> updateDetectable(AdminDetectableModel detectable, List<XFile> additionalImages, List<String> imagesToRemove, dynamic selectedThumbnail) async {
+  Future<void> updateDetectable(
+    DetectableModel detectable,
+    List<XFile> additionalImages,
+    List<String> imagesToRemove,
+    dynamic selectedThumbnail,
+  ) async {
     try {
       final docRef = firestore.collection('detectables').doc(detectable.uid);
       var currentImageUrls = List<String>.from(detectable.imageUrls);
@@ -124,7 +144,9 @@ class AdminDetectableRemoteDataSourceImpl implements AdminDetectableRemoteDataSo
         final uniqueName = generateUniqueFileName(image);
         final path = '${detectable.uid}/$uniqueName';
         await supabase.storage.from(imagesBucket).upload(path, file);
-        final publicUrl = supabase.storage.from(imagesBucket).getPublicUrl(path);
+        final publicUrl = supabase.storage
+            .from(imagesBucket)
+            .getPublicUrl(path);
         newUrls.add(publicUrl);
       }
       currentImageUrls.addAll(newUrls);
@@ -148,11 +170,14 @@ class AdminDetectableRemoteDataSourceImpl implements AdminDetectableRemoteDataSo
 
       final updatedData = {
         'name': detectable.name,
+        'specificLocation': detectable.specificLocation,
+        'behavior': detectable.behavior,
+        'localName': detectable.localName,
+        'habitat': detectable.habitat,
+        'slug': detectable.slug,
+        'isActiveForDetection': detectable.isActiveForDetection,
         'appearance': detectable.appearance,
         'scientificName': detectable.scientificName,
-        'dayTo': detectable.dayTo,
-        'dayFrom': detectable.dayFrom,
-        'daysToRot': detectable.daysToRot,
         'description': detectable.description,
         'imageUrls': currentImageUrls,
         'thumbnailUrl': thumbnailUrl,

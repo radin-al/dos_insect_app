@@ -5,18 +5,16 @@ class Detectable {
   final String? userId;
   final String? thumbnailUrl;
   final List<String> imageUrls;
-  final List<String> likes;
-  final List<String> views;
-
   final String name;
+  final String localName;
+  final String behavior;
+  final String habitat;
+  final String specificLocation;
   final String scientificName;
   final String description;
   final String? appearance;
-
-  final int dayFrom;
-  final int dayTo;
-  final int? daysToRot;
-
+  final String slug;
+  final bool isActiveForDetection;
   final DateTime createdAt;
 
   const Detectable({
@@ -24,15 +22,16 @@ class Detectable {
     this.userId,
     this.thumbnailUrl,
     this.appearance,
-    this.daysToRot,
     this.imageUrls = const [],
-    this.likes = const [],
-    this.views = const [],
     required this.name,
+    required this.behavior,
+    required this.localName,
+    required this.habitat,
+    required this.specificLocation,
+    required this.slug,
+    required this.isActiveForDetection,
     required this.scientificName,
     required this.description,
-    required this.dayFrom,
-    required this.dayTo,
     required this.createdAt,
   });
 
@@ -44,9 +43,15 @@ class Detectable {
     List<String>? likes,
     List<String>? views,
     String? name,
+    String? behavior,
+    String? localName,
+    String? habitat,
+    String? specificLocation,
     String? scientificName,
     String? description,
     String? appearance,
+    String? slug,
+    bool? isActiveForDetection,
     int? dayFrom,
     int? dayTo,
     int? daysToRot,
@@ -57,15 +62,16 @@ class Detectable {
       userId: userId ?? this.userId,
       thumbnailUrl: thumbnailUrl ?? this.thumbnailUrl,
       imageUrls: imageUrls ?? this.imageUrls,
-      likes: likes ?? this.likes,
-      views: views ?? this.views,
       name: name ?? this.name,
+      localName: localName ?? this.localName,
+      specificLocation: specificLocation ?? this.specificLocation,
+      habitat: habitat ?? this.habitat,
+      behavior: behavior ?? this.behavior,
       scientificName: scientificName ?? this.scientificName,
       description: description ?? this.description,
       appearance: appearance ?? this.appearance,
-      dayFrom: dayFrom ?? this.dayFrom,
-      dayTo: dayTo ?? this.dayTo,
-      daysToRot: daysToRot ?? this.daysToRot,
+      isActiveForDetection: isActiveForDetection ?? this.isActiveForDetection,
+      slug: slug ?? this.slug,
       createdAt: createdAt ?? this.createdAt,
     );
   }

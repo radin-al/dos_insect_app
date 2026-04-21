@@ -1,15 +1,16 @@
-import 'package:ripeness_detection_app/app/components/loading/loading_indicator.dart';
-import 'package:ripeness_detection_app/app/features/admin/account/presentation/ui/admin_account_page.dart';
-import 'package:ripeness_detection_app/app/features/admin/admin_dashboard/admin_dashboard_page.dart';
-import 'package:ripeness_detection_app/app/features/admin/detectable/presentation/ui/detectable_page.dart';
-import 'package:ripeness_detection_app/app/features/admin/user/presentation/ui/admin_user_page.dart';
-import 'package:ripeness_detection_app/app/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:dos_insect_app/app/components/loading/loading_indicator.dart';
+import 'package:dos_insect_app/app/features/admin/account/presentation/ui/admin_account_page.dart';
+import 'package:dos_insect_app/app/features/admin/admin_dashboard/admin_dashboard_page.dart';
+import 'package:dos_insect_app/app/features/admin/detectable/presentation/ui/detectable_page.dart';
+import 'package:dos_insect_app/app/features/admin/user/presentation/ui/admin_user_page.dart';
+import 'package:dos_insect_app/app/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:fluentui_icons/fluentui_icons.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:ripeness_detection_app/app/features/auth/presentation/ui/login_page.dart';
+import 'package:amicons/amicons.dart';
+import 'package:dos_insect_app/app/features/auth/presentation/ui/login_page.dart';
 
 class AdminAppLayout extends StatefulWidget {
   const AdminAppLayout({super.key});
@@ -20,7 +21,7 @@ class AdminAppLayout extends StatefulWidget {
 
 class _AdminAppLayoutState extends State<AdminAppLayout> {
   final List<Widget> pages = [
-    const AdminHomePage(),
+    const AdminDashboardPage(),
     const AdminDetectablePage(),
     const AdminUserPage(),
     const AdminAccountPage(),
@@ -43,14 +44,14 @@ class _AdminAppLayoutState extends State<AdminAppLayout> {
       unselectedLabelStyle: GoogleFonts.quicksand(fontSize: 12),
       items: [
         BottomNavigationBarItem(
-          icon: Icon(FluentSystemIcons.ic_fluent_home_regular),
-          activeIcon: Icon(FluentSystemIcons.ic_fluent_home_filled),
-          label: 'Home',
+          icon: Icon(Amicons.iconly_graph_curved),
+          activeIcon: Icon(Amicons.iconly_graph_fill),
+          label: 'Analytics',
         ),
         BottomNavigationBarItem(
-          icon: Icon(CupertinoIcons.camera),
-          activeIcon: Icon(CupertinoIcons.camera_fill),
-          label: 'Detectable',
+          icon: Icon(FluentSystemIcons.ic_fluent_leaf_two_regular),
+          activeIcon: Icon(FluentSystemIcons.ic_fluent_leaf_two_filled),
+          label: 'Detectables',
         ),
         BottomNavigationBarItem(
           icon: Icon(CupertinoIcons.person_2),

@@ -1,6 +1,7 @@
 
-import 'package:ripeness_detection_app/app/core/utils/user_role.dart';
-import 'package:ripeness_detection_app/app/features/auth/domain/entities/app_user_role.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:dos_insect_app/app/core/utils/user_role.dart';
+import 'package:dos_insect_app/app/features/auth/domain/entities/app_user_role.dart';
 
 class AppUser {
   final String uid;
@@ -9,6 +10,7 @@ class AppUser {
   final String? work;
   final UserRole? role;
   final String? profilePhoto;
+  final DateTime? createdAt;
 
   AppUser({
     required this.uid,
@@ -17,6 +19,7 @@ class AppUser {
     this.work,
     this.role = UserRole.user,
     this.profilePhoto,
+    this.createdAt,
   });
 
   // convert app user -> json
@@ -28,6 +31,7 @@ class AppUser {
       'work': work,
       'role': role!.value,
       'profilePhoto': profilePhoto,
+      'createdAt': createdAt != null ? Timestamp.fromDate(createdAt!) : null,
     };
   }
 
@@ -40,6 +44,9 @@ class AppUser {
       work: jsonUser['work'],
       role: UserRoleX.fromString(jsonUser['role']),
       profilePhoto: jsonUser['profilePhoto'],
+      createdAt: jsonUser['createdAt'] != null
+          ? (jsonUser['createdAt'] as Timestamp).toDate()
+          : null,
     );
   }
 }

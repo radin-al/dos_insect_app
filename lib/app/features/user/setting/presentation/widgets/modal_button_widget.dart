@@ -1,5 +1,5 @@
 // ignore_for_file: deprecated_member_use
-import 'package:ripeness_detection_app/app/config/constant.dart';
+import 'package:dos_insect_app/app/config/constant.dart';
 import 'package:flutter/material.dart';
 
 class XModalButton extends StatelessWidget {

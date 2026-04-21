@@ -3,7 +3,7 @@
 import 'dart:typed_data';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:ripeness_detection_app/app/features/user/dashboard/domain/entities/detection_stats.dart';
+import 'package:dos_insect_app/app/features/user/dashboard/domain/entities/detection_stats.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Service class for managing detection data with Supabase Storage

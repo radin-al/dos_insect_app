@@ -50,21 +50,19 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCmx6tEUDgai-ghKiNaEOoRV1NE3QDuXa4',
-    appId: '1:6227890922:android:9cabe60dcc702e5ec5fd93',
-    messagingSenderId: '6227890922',
-    projectId: 'fruit-ripeness-database',
-    storageBucket: 'fruit-ripeness-database.firebasestorage.app',
+    apiKey: 'AIzaSyA71W290xBaEZ7QHJqGgrnpI53NCOFxX4o',
+    appId: '1:192565213187:android:9ee146fae7c5a466187636',
+    messagingSenderId: '192565213187',
+    projectId: 'bugs-dos-app',
+    storageBucket: 'bugs-dos-app.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCnImPRs2YwStLVvx_2s6D9TUwAeObAJRE',
-    appId: '1:6227890922:ios:be695975820321d2c5fd93',
-    messagingSenderId: '6227890922',
-    projectId: 'fruit-ripeness-database',
-    storageBucket: 'fruit-ripeness-database.firebasestorage.app',
-    androidClientId: '6227890922-m22cmb9d8r9b0mk6gofagrdmtlaefun6.apps.googleusercontent.com',
-    iosClientId: '6227890922-vj5018lr25non9rdbfffg22625cp357k.apps.googleusercontent.com',
+    apiKey: 'AIzaSyAQVMr_8KByikp_TXy9fs4sN6b7JJ7lLHs',
+    appId: '1:192565213187:ios:b80aaf6a8c183f8e187636',
+    messagingSenderId: '192565213187',
+    projectId: 'bugs-dos-app',
+    storageBucket: 'bugs-dos-app.firebasestorage.app',
     iosBundleId: 'com.jrcoocl.dev.aslApp',
   );
 }

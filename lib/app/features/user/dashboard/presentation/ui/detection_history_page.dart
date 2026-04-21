@@ -1,13 +1,14 @@
-import 'package:fluentui_icons/fluentui_icons.dart';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:hugeicons/hugeicons.dart';
-import 'package:ripeness_detection_app/app/components/button/back_button_widget.dart';
-import 'package:ripeness_detection_app/app/components/gap/custom_gap_widget.dart';
-import 'package:ripeness_detection_app/app/config/constant.dart';
-import 'package:ripeness_detection_app/app/features/user/dashboard/data/impl/dashboard_impl.dart';
-import 'package:ripeness_detection_app/app/features/user/dashboard/domain/entities/detection_stats.dart';
-import 'package:ripeness_detection_app/app/features/user/dashboard/presentation/ui/detection_detail_page.dart';
+import 'package:dos_insect_app/app/components/button/back_button_widget.dart';
+import 'package:dos_insect_app/app/components/gap/custom_gap_widget.dart';
+import 'package:dos_insect_app/app/components/loading/loading_indicator.dart';
+import 'package:dos_insect_app/app/config/constant.dart';
+import 'package:dos_insect_app/app/features/user/dashboard/data/impl/dashboard_impl.dart';
+import 'package:dos_insect_app/app/features/user/dashboard/domain/entities/detection_stats.dart';
+import 'package:dos_insect_app/app/features/user/dashboard/presentation/ui/detection_detail_page.dart';
 
 /// Screen showing complete history of user's detections
 ///
@@ -310,7 +311,7 @@ class _DetectionHistoryScreenState extends State<DetectionHistoryScreen> {
               ),
               // Delete button
               IconButton(
-                icon: Icon(CupertinoIcons.trash, color: Colors.red.shade400),
+                icon: Icon(CupertinoIcons.trash, color: AppConstant.COLOR_ERROR, size: AppConstant.ICON_SIZE,),
                 onPressed: () => _deleteDetection(detection.id),
               ),
             ],
@@ -374,11 +375,7 @@ class _DetectionHistoryScreenState extends State<DetectionHistoryScreen> {
             : _detectionService.getDetectionsByClass(_selectedClass!),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return Center(
-              child: CircularProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color>(Colors.blue.shade600),
-              ),
-            );
+            return Center(child: XLoadingIndicator());
           }
 
           if (snapshot.hasError) {
@@ -388,17 +385,13 @@ class _DetectionHistoryScreenState extends State<DetectionHistoryScreen> {
                 children: [
                   Icon(
                     Icons.error_outline,
-                    size: 64,
-                    color: Colors.red.shade400,
+                    size: AppConstant.ICON_SIZE,
+                    color: AppConstant.COLOR_ERROR
                   ),
-                  const SizedBox(height: 16),
+                  const XGap(gap: AppConstant.EDGE_GAP),
                   Text(
-                    'Error loading detections',
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.grey.shade900,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    'Failed to load detection history.',
+                    style: Theme.of(context).textTheme.bodySmall!.copyWith(color: AppConstant.COLOR_ERROR)
                   ),
                   const SizedBox(height: 8),
                   Text(

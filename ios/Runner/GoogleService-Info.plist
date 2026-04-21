@@ -2,24 +2,18 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CLIENT_ID</key>
-	<string>6227890922-vj5018lr25non9rdbfffg22625cp357k.apps.googleusercontent.com</string>
-	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.6227890922-vj5018lr25non9rdbfffg22625cp357k</string>
-	<key>ANDROID_CLIENT_ID</key>
-	<string>6227890922-kc4dl0jlt0n80dmhn5c3223nm87mtgth.apps.googleusercontent.com</string>
 	<key>API_KEY</key>
-	<string>AIzaSyCnImPRs2YwStLVvx_2s6D9TUwAeObAJRE</string>
+	<string>AIzaSyAQVMr_8KByikp_TXy9fs4sN6b7JJ7lLHs</string>
 	<key>GCM_SENDER_ID</key>
-	<string>6227890922</string>
+	<string>192565213187</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
 	<string>com.jrcoocl.dev.aslApp</string>
 	<key>PROJECT_ID</key>
-	<string>fruit-ripeness-database</string>
+	<string>bugs-dos-app</string>
 	<key>STORAGE_BUCKET</key>
-	<string>fruit-ripeness-database.firebasestorage.app</string>
+	<string>bugs-dos-app.firebasestorage.app</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -31,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:6227890922:ios:be695975820321d2c5fd93</string>
+	<string>1:192565213187:ios:b80aaf6a8c183f8e187636</string>
 </dict>
 </plist>
